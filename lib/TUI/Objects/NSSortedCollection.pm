@@ -26,15 +26,6 @@ sub new_TNSSortedCollection { __PACKAGE__->from(@_) }
 
 extends TNSCollection;
 
-# import global variables
-use vars qw(
-  %ITEMS 
-);
-{
-  no strict 'refs';
-  *ITEMS = \%{ TNSCollection . '::ITEMS' };
-}
-
 # public attributes
 has duplicates => ( is => 'rw', default => false );
 
@@ -49,7 +40,7 @@ sub search {    # $bool ($key|undef, \$index)
   my $res = false;
   while ( $l <= $h ) {
     my $i = ( $l + $h ) >> 1;
-    my $item = $ITEMS{ $self->{items}->[$i] };
+    my $item = $TUI::Objects::NSCollection::ITEMS{ $self->{items}->[$i] };
     my $c = $self->compare( $self->keyOf( $item ), $key );
     if ( $c < 0 ) {
       $l = $i + 1;
@@ -78,7 +69,9 @@ sub indexOf {    # $index ($item|undef)
   }
   else {
     if ( $self->{duplicates} ) {
-      while ( $i < $self->{count} && $item ne $ITEMS{ $self->{items}->[$i] } ) {
+      while ( $i < $self->{count} 
+        && $item ne $TUI::Objects::NSCollection::ITEMS{ $self->{items}->[$i] }
+      ) {
         $i++;
       }
     }

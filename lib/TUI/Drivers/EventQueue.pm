@@ -28,17 +28,6 @@ use TUI::Drivers::Screen;
 
 sub TEventQueue() { __PACKAGE__ }
 
-# import global variables
-use vars qw(
-  $mouseRangeX
-  $mouseRangeY
-);
-{
-  no strict 'refs';
-  *mouseRangeX = \${ THWMouse . '::mouseRangeX' };
-  *mouseRangeY = \${ THWMouse . '::mouseRangeY' };
-}
-
 # predeclare global variable names
 our $downTicks = 0;
 
@@ -100,13 +89,13 @@ my $getMouseState = sub {    # $bool ($class, $ev)
 
   return false unless THardwareInfo->getMouseEvent( $curMouse );
 
-  if ( $mouseRangeX ) {
-    $curMouse->{where}{x} = $mouseRangeX
-      if $curMouse->{where}{x} > $mouseRangeX;
+  if ( $TUI::Drivers::HWMouse::mouseRangeX ) {
+    $curMouse->{where}{x} = $TUI::Drivers::HWMouse::mouseRangeX
+      if $curMouse->{where}{x} > $TUI::Drivers::HWMouse::mouseRangeX;
   }
-  if ( $mouseRangeY ) {
-    $curMouse->{where}{y} = $mouseRangeY
-      if $curMouse->{where}{y} > $mouseRangeY;
+  if ( $TUI::Drivers::HWMouse::mouseRangeY ) {
+    $curMouse->{where}{y} = $TUI::Drivers::HWMouse::mouseRangeY
+      if $curMouse->{where}{y} > $TUI::Drivers::HWMouse::mouseRangeY;
   }
   if ( $mouseReverse && $curMouse->{buttons} && $curMouse->{buttons} != 3 ) {
     $curMouse->{buttons} ^= 3;

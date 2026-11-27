@@ -24,6 +24,7 @@ use TUI::toolkit::Types qw(
   :types
 );
 
+use TUI::Common::Text;
 use TUI::Drivers::Const qw( evBroadcast );
 use TUI::Drivers::ColorAttr;
 use TUI::Dialogs::Const qw(
@@ -60,24 +61,15 @@ sub new_TColorDialog { __PACKAGE__->from(@_) }
 extends TDialog;
 
 # declare global variables
-our $colors     = "Colors";
-our $groupText  = "~G~roup";
-our $itemText   = "~I~tem";
-our $forText    = "~F~oreground";
-our $bakText    = "~B~ackground";
-our $textText   = "Text ";
-our $colorText  = "Color";
-our $okText     = "O~K~";
-our $cancelText = "Cancel";
-
-# import global variables
-use vars qw(
-  $showMarkers
-);
-{
-  no strict 'refs';
-  *showMarkers = \${ TView . '::showMarkers' };
-}
+our $colors;
+our $groupText;
+our $itemText;
+our $forText;
+our $bakText;
+our $textText;
+our $colorText;
+our $okText;
+our $cancelText;
 
 # public attributes
 has pal => ( is => 'rw', default => sub { die 'required' } );
@@ -144,7 +136,7 @@ sub BUILD {    # void (\%args)
   $self->insert( $self->{groups} );
   $self->insert( 
     TLabel->new(
-      bounds => TRect->new( ax => 3, ay => 2, bx => 10, by => 3 ),
+      bounds => TRect->new( ax => 3, ay => 2, bx => 13, by => 3 ),
       text   => $groupText,
       link   => $self->{groups},
     )
@@ -163,7 +155,7 @@ sub BUILD {    # void (\%args)
   $self->insert( $p );
   $self->insert( 
     TLabel->new(
-      bounds => TRect->new( ax => 30, ay => 2, bx => 36, by => 3 ),
+      bounds => TRect->new( ax => 30, ay => 2, bx => 40, by => 3 ),
       text   => $itemText,
       link   => $p,
     )
@@ -292,7 +284,7 @@ sub setData {    # void (\@rec)
     ] )
   );
   $self->{groups}->focusItem( $self->{groupIndex} );
-  if ( $showMarkers ) {
+  if ( $TUI::Views::View::showMarkers ) {
     $self->{forLabel}->hide();
     $self->{forSel}->hide();
     $self->{bakLabel}->hide();

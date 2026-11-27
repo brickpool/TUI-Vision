@@ -27,15 +27,7 @@ use subs qw(
   resetCursor
 );
 
-# import global variables
-use vars qw(
-  $cursorLines
-);
-{
-  no strict 'refs';
-  *cursorLines = \${ TScreen . '::cursorLines' };
-}
-
+# declare private methods
 my (
   $computeCaretSize,
   $caretCovered,
@@ -109,7 +101,7 @@ $decideCaretSize = sub {    # $int ()
     return 100;
   }
   # https://github.com/magiblot/tvision/issues/228
-  return $cursorLines & 0xff;
+  return $TUI::Drivers::Screen::cursorLines & 0xff;
 };
 
 1

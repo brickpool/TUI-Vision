@@ -32,21 +32,13 @@ use TUI::Views::Const qw( maxViewWidth );
 sub TDrawBuffer() { __PACKAGE__ }
 sub new_TDrawBuffer { __PACKAGE__->from(@_) }
 
-# import global variables
-use vars qw(
-  $screenHeight
-  $screenWidth
-);
-{
-  no strict 'refs';
-  *screenHeight = \${ TScreen . '::screenHeight' };
-  *screenWidth  = \${ TScreen . '::screenWidth' };
-}
-
 my $getBufferLength = sub {    # $num ()
 	assert ( @_ == 0 );
 	return max(
-		8 + max( $screenWidth, $screenHeight ),
+		8 + max( 
+      $TUI::Drivers::Screen::screenWidth, 
+      $TUI::Drivers::Screen::screenHeight
+    ),
 		maxViewWidth,
 	);
 };

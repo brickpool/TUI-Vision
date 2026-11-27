@@ -23,19 +23,6 @@ use TUI::Views::Const qw(
 );
 use TUI::Views::View;
 
-# import global variables
-use vars qw(
-  $shadowSize
-  $shadowAttr
-  $screenBuffer
-);
-{
-  no strict 'refs';
-  *shadowSize   = \${ TView . '::shadowSize' };
-  *shadowAttr   = \${ TView . '::shadowAttr' };
-  *screenBuffer = \${ TScreen . '::screenBuffer' };
-}
-
 use constant HIDEMOUSE => !!0;
 use constant LEGACY => THardwareInfo->isa('TUI::Drivers::HardwareInfo::Win32');
 
@@ -133,18 +120,18 @@ sub L20 {
             }
           }
           if ( ( $next->{state} & sfShadow )
-            && $next->{origin}{y} + $shadowSize->{y} <= $Y )
+            && $next->{origin}{y} + $TUI::Views::View::shadowSize->{y} <= $Y )
           {
-            $esi += $shadowSize->{x};
+            $esi += $TUI::Views::View::shadowSize->{x};
           }
           else {
             last;
           }
         } #/ if ( $Y < $esi )
         elsif ( ( $next->{state} & sfShadow ) 
-          && $Y < $esi + $shadowSize->{y}
+          && $Y < $esi + $TUI::Views::View::shadowSize->{y}
         ) {
-          $esi = $next->{origin}{x} + $shadowSize->{x};
+          $esi = $next->{origin}{x} + $TUI::Views::View::shadowSize->{x};
           if ( $X < $esi ) {
             if ( $Count > $esi ) {
               L30( $next );
@@ -199,7 +186,7 @@ sub L40 {
   my $owner = $dest->{owner};
   if ( $owner->{buffer} ) {
     no warnings 'uninitialized';
-    if ( $owner->{buffer} != $screenBuffer ) {
+    if ( $owner->{buffer} != $TUI::Drivers::Screen::screenBuffer ) {
       L50( $owner );
     }
     else {
@@ -224,7 +211,7 @@ sub L50 {
     sub { \@_ }->( @$Buffer[ $a .. $b ] );
   };
   no warnings 'uninitialized';
-  if ( $owner->{buffer} != $screenBuffer ) {
+  if ( $owner->{buffer} != $TUI::Drivers::Screen::screenBuffer ) {
     copyCell( $dst, $src );
   }
   else {
@@ -288,19 +275,19 @@ sub applyShadow {
   my ( $attr ) = @_;
 
   # Coercing the BIOS shadow attribute to a TColorAttr object
-  local $shadowAttr = ref $shadowAttr 
-                    ? $shadowAttr 
-                    : TColorAttr->new( bios => $shadowAttr );
+  local $TUI::Views::View::shadowAttr = ref $TUI::Views::View::shadowAttr 
+                    ? $TUI::Views::View::shadowAttr 
+                    : TColorAttr->new( bios => $TUI::Views::View::shadowAttr );
 
   # Because we can't know if the cell has already been shadowed, we compare 
   # against the shadow attributes. This may yield some false positives.
-  my $shadowAttrInv = $shadowAttr->reversed();
-  if ( $attr == $shadowAttr || $attr == $shadowAttrInv ) {
+  my $shadowAttrInv = $TUI::Views::View::shadowAttr->reversed();
+  if ( $attr == $TUI::Views::View::shadowAttr || $attr == $shadowAttrInv ) {
     return $attr;
   }
   else {
     if ( $attr->getBackground()->toBIOS( 0 ) != 0 ) {
-      return $shadowAttr;
+      return $TUI::Views::View::shadowAttr;
     }
     else {    # Reverse the shadow attribute on black areas.
       return $shadowAttrInv;

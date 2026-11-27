@@ -38,6 +38,7 @@ use TUI::App::Const qw(
 );
 use TUI::App::DeskTop;
 use TUI::App::ProgInit;
+use TUI::Common::Text;
 use TUI::Drivers::Const qw( 
   :evXXXX
   :kbXXXX
@@ -78,36 +79,13 @@ if ( TUI::toolkit::is_Moo ) {
 }
 
 # declare global variables
-our $exitText = "~Alt-X~ Exit";
+our $exitText;
 our $application;
 our $statusLine;
 our $menuBar;
 our $deskTop;
 our $appPalette = 0;
 our $pending = TEvent->new();
-
-# import global variables
-use vars qw(
-  $mouse
-  $screenBuffer
-  $screenHeight
-  $screenMode
-  $screenWidth
-  $commandSetChanged
-  $showMarkers
-  $shadowSize
-);
-{
-  no strict 'refs';
-  *mouse             = \${ TEventQueue . '::mouse' };
-  *screenBuffer      = \${ TScreen . '::screenBuffer' };
-  *screenHeight      = \${ TScreen . '::screenHeight' };
-  *screenMode        = \${ TScreen . '::screenMode' };
-  *screenWidth       = \${ TScreen . '::screenWidth' };
-  *commandSetChanged = \${ TView . '::commandSetChanged' };
-  *showMarkers       = \${ TView . '::showMarkers' };
-  *shadowSize        = \${ TView . '::shadowSize' };
-}
 
 sub BUILDARGS {    # \%args ()
   state $sig = signature(
@@ -121,8 +99,8 @@ sub BUILDARGS {    # \%args ()
     bounds => TRect->new(
       ax => 0,
       ay => 0,
-      bx => min( $screenWidth, maxViewWidth ),
-      by => $screenHeight,
+      bx => min( $TUI::Drivers::Screen::screenWidth, maxViewWidth ),
+      by => $TUI::Drivers::Screen::screenHeight,
     )
   );
   my $args2 = TProgInit->BUILDARGS(
@@ -141,7 +119,7 @@ sub BUILD {    # void (\%args)
   $self->initScreen();
   $self->{state}   = sfVisible | sfSelected | sfFocused | sfModal | sfExposed;
   $self->{options} = 0;
-  $self->{buffer}  = $screenBuffer;
+  $self->{buffer}  = $TUI::Drivers::Screen::screenBuffer;
 
   if ( $self->{createDeskTop}
     && ( $deskTop = $self->createDeskTop( $self->getExtent() ) ) 
@@ -319,9 +297,9 @@ sub idle {    # void ()
   $statusLine->update() 
     if $statusLine;
 
-  if ( $commandSetChanged ) {
+  if ( $TUI::Views::View::commandSetChanged ) {
     message( $self, evBroadcast, cmCommandSetChanged, 0 );
-    $commandSetChanged = false;
+    $TUI::Views::View::commandSetChanged = false;
   }
   return;
 }
@@ -332,26 +310,26 @@ sub initScreen { # void ()
     pos    => [],
   );
   my ( $self ) = $sig->( @_ );
-  if ( ( $screenMode & 0x00FF ) != smMono ) {
-    if ( $screenMode & smFont8x8 ) {
-      $shadowSize->{x} = 1;
+  if ( ( $TUI::Drivers::Screen::screenMode & 0x00FF ) != smMono ) {
+    if ( $TUI::Drivers::Screen::screenMode & smFont8x8 ) {
+      $TUI::Views::View::shadowSize->{x} = 1;
     }
     else {
-      $shadowSize->{x} = 2;
+      $TUI::Views::View::shadowSize->{x} = 2;
     }
-    $shadowSize->{y} = 1;
-    $showMarkers = false;
-    if ( ( $screenMode & 0x00FF ) == smBW80 ) {
+    $TUI::Views::View::shadowSize->{y} = 1;
+    $TUI::Views::View::showMarkers = false;
+    if ( ( $TUI::Drivers::Screen::screenMode & 0x00FF ) == smBW80 ) {
       $appPalette = apBlackWhite;
     }
     else {
       $appPalette = apColor;
     }
-  } #/ if ( ( $screenMode & 0x00FF...))
+  } #/ if ( ( $TUI::Drivers::Screen::screenMode & 0x00FF...))
   else {
-    $shadowSize->{x} = 0;
-    $shadowSize->{y} = 0;
-    $showMarkers     = true;
+    $TUI::Views::View::shadowSize->{x} = 0;
+    $TUI::Views::View::shadowSize->{y} = 0;
+    $TUI::Views::View::showMarkers     = true;
     $appPalette      = apMonochrome;
   }
   return;
@@ -415,16 +393,21 @@ sub setScreenMode { # void ($mode)
   my ( $self, $mode ) = $sig->( @_ );
   my $r;
 
-  $mouse->hide();
+  $TUI::Drivers::EventQueue::mouse->hide();
   TScreen->setVideoMode( $mode );
   $self->initScreen();
-  $self->{buffer} = $screenBuffer;
-  $r = TRect->new( ax => 0, ay => 0, bx => $screenWidth, by => $screenHeight );
+  $self->{buffer} = $TUI::Drivers::Screen::screenBuffer;
+  $r = TRect->new(
+    ax => 0,
+    ay => 0,
+    bx => $TUI::Drivers::Screen::screenWidth,
+    by => $TUI::Drivers::Screen::screenHeight,
+  );
   $self->changeBounds( $r );
   $self->setState( sfExposed, 0 );
   $self->setState( sfExposed, 1 );
   $self->redraw();
-  $mouse->show();
+  $TUI::Drivers::EventQueue::mouse->show();
   return;
 } #/ sub setScreenMode
 

@@ -62,15 +62,6 @@ if ( TUI::toolkit::is_Moo ) {
 # declare global variables
 our $minWinSize = TPoint->new( x => 16, y => 6 );
 
-# import global variables
-use vars qw(
-  $appPalette
-);
-{
-  no strict 'refs';
-  *appPalette = \${ TProgram . '::appPalette' };
-}
-
 # public attributes
 has flags    => ( is => 'rw', default => wfMove | wfGrow | wfClose | wfZoom );
 has zoomRect => ( is => 'rw' );
@@ -167,7 +158,7 @@ sub getPalette {    # $palette ()
     size => length( cpGrayWindow ) 
   );
   state $palettes = [ $blue, $cyan, $gray ];
-  return $palettes->[$appPalette]->clone();
+  return $palettes->[$TUI::App::Program::appPalette]->clone();
 } #/ sub getPalette
 
 sub getTitle {    # $str ($maxSize)

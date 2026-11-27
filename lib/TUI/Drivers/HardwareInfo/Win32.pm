@@ -139,14 +139,6 @@ our @irBuffer      = ();
 our @crInfo        = ();
 our @sbInfo        = ();
 
-# import global variables
-use vars qw(
-  $ctrlBreakHit
-);
-{
-  *ctrlBreakHit = \$TUI::Drivers::SystemError::ctrlBreakHit;
-}
-
 # declare local variables
 
 my @ShiftCvt = (
@@ -623,7 +615,7 @@ sub getKeyEvent {    # $bool ($class, $event)
       }
 
       if ( $event->{keyDown}{keyCode} == kbCtrlC ) {
-        $ctrlBreakHit = true;
+        $TUI::Drivers::SystemError::ctrlBreakHit = true;
       }
 
       $pendingEvent = 0;

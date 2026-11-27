@@ -36,15 +36,6 @@ sub new_TColorDisplay { __PACKAGE__->from(@_) }
 
 extends TView;
 
-# import global variables
-use vars qw(
-  $errorAttr
-);
-{
-  no strict 'refs';
-  *errorAttr = \${ TView . '::errorAttr' };
-}
-
 # protected attributes
 has color => ( is => 'ro', default => sub { my $color = 0; \$color } );
 has text  => ( is => 'ro', default => sub { die 'required' } );
@@ -95,7 +86,7 @@ sub draw {    # void ()
   my ( $self ) = $sig->( @_ );
   my $c = 0 + ${ $self->{color} };
   my $b = TDrawBuffer->new();
-  $c = $errorAttr 
+  $c = $TUI::Views::View::errorAttr 
     if $c == 0;
   my $len = length( $self->{text} );
   for ( my $i = 0; $i <= int( $self->{size}{x} / $len ); $i++ ) {

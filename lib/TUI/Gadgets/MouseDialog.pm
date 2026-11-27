@@ -53,14 +53,6 @@ sub new_TMouseDialog { __PACKAGE__->from(@_) }
 
 extends TDialog;
 
-# import global variables
-use vars qw(
-  $doubleDelay
-); 
-{
-  *doubleDelay = \$TUI::Drivers::EventQueue::doubleDelay;
-}
-
 # private attributes
 has mouseScrollBar  => ( is => 'bare' );
 has oldDelay        => ( is => 'bare' );
@@ -91,7 +83,7 @@ sub BUILD {    # void (\%args)
   $self->{mouseScrollBar} = TScrollBar->new( bounds => $r );
   $self->{mouseScrollBar}->setParams( 1, 1, 20, 20, 1 );
   $self->{mouseScrollBar}{options} |= ofSelectable;
-  $self->{mouseScrollBar}->setValue( $doubleDelay );
+  $self->{mouseScrollBar}->setValue( $TUI::Drivers::EventQueue::doubleDelay );
   $self->insert( $self->{mouseScrollBar} );
 
   $r = TRect->new( ax => 2, ay => 2, bx => 21, by => 3 );
@@ -112,7 +104,7 @@ sub BUILD {    # void (\%args)
     bounds  => $r,
     strings => new_TSItem( "~R~everse mouse buttons", undef ),
   ));
-  $self->{oldDelay} = $doubleDelay;
+  $self->{oldDelay} = $TUI::Drivers::EventQueue::doubleDelay;
 
   $r = TRect->new( ax => 9, ay => 9, bx => 19, by => 11 );
   $self->insert( TButton->new( 
@@ -152,13 +144,13 @@ sub handleEvent {    # void ($event)
   $self->SUPER::handleEvent( $event );
   SWITCH: for ( $event->{what} ) {
     evCommand == $_ and do {
-      $doubleDelay = $self->{oldDelay}
+      $TUI::Drivers::EventQueue::doubleDelay = $self->{oldDelay}
         if $event->{message}{command} == cmCancel;
       last;
     };
     evBroadcast == $_ and do {
       if ( $event->{message}{command} == cmScrollBarChanged ) {
-        $doubleDelay = $self->{mouseScrollBar}{value};
+        $TUI::Drivers::EventQueue::doubleDelay = $self->{mouseScrollBar}{value};
         $self->clearEvent( $event );
       }
       last;
