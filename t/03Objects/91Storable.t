@@ -85,20 +85,23 @@ subtest 'TStringCollection Storable roundtrip' => sub {
   is( $restored->at( 2 ), 'gamma', 'Storable preserves the third sorted item' );
 };
 
-subtest 'TStringList Storable roundtrip' => sub {
+subtest 'TStrListMaker freezes as a TStringList' => sub {
+  local $TUI::Objects::StrListMaker::languageTag = 'en';
   my $maker = new_TStrListMaker( 128, 16 );
   $maker->put( 1, 'Pass, Do not Go!' );
   $maker->put( 2, 'Collect $500!' );
-  $maker->store($tag);
+  $maker->put( 65535, "Last\nentry" );
 
-  my $list = TUI::Objects::StringList->new();
-  $list->load($tag);
+  my $serialized = freeze( $maker );
+  isa_ok( $maker, TStrListMaker, 'freeze leaves the maker unchanged' );
 
-  is( $list->get(1), 'Pass, Do not Go!', 'loads strings stored by the maker' );
-
-  my $restored = thaw( freeze($list) );
-  isa_ok( $restored, 'TUI::Objects::StringList' );
-  is( $restored->get(2), 'Collect $500!', 'Storable preserves list strings' );
+  my $restored = thaw( $serialized );
+  isa_ok( $restored, TStringList, 'thaw produces a string list' );
+  is( ref $restored, TStringList, 'thaw produces the exact string list class' );
+  is( $restored->get(1), 'Pass, Do not Go!', 'restores the first string' );
+  is( $restored->get(2), 'Collect $500!', 'restores another string' );
+  is( $restored->get(3), '', 'missing keys return an empty string' );
+  is( $restored->get(65535), "Last\nentry", 'restores the upper ushort key' );
 };
 
 done_testing();

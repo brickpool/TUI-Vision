@@ -16,9 +16,10 @@ our @EXPORT = qw(
 );
 
 use Carp             ();
-use FindBin          ();
+use File::Spec       ();
+use I18N::LangTags   ();
 use Locale::Maketext ();
-use Module::Load     ();
+use Locale::PO       ();
 use Storable qw(
   freeze
   thaw
@@ -58,42 +59,136 @@ sub get {    # $string ($key)
     pos    => [PositiveOrZeroInt],
   );
   my ( $self, $key ) = $sig->( @_ );
-  return $self->{handle}->maketext("$key");
+  return ref $self->{handle}
+    ? $self->{handle}->maketext("$key")
+    : '';
 }
 
-sub load {    # $self ($tag)
+sub load {    # $self (@tags)
   state $sig = signature(
     method => Object,
-    pos    => [Str],
+    pos    => [
+      ArrayRef[Str], { slurpy => 1 },
+    ],
   );
-  my ( $self, $tag ) = $sig->( @_ );
+  my ( $self, $tags ) = $sig->( @_ );
 
-  # Check if the string-list resource class is valid
-  require TUI::Objects::StrListMaker;
-  my $resourceClass = $TUI::Objects::StrListMaker::resourceClass;
-  if ( TUI::Objects::StrListMaker::HAS_MODULE_RUNTIME() ) {
-    Module::Runtime::is_module_name( $resourceClass )
-      or Carp::croak( "Invalid resource class $resourceClass" );
+  for my $tag ( @$tags ) {
+    I18N::LangTags::is_language_tag( $tag )
+      or Carp::croak( "Invalid language tag '$tag'" );
   }
 
-  # Set up the environment for loading the string-list
-  unless ( $resourceClass->isa( 'Locale::Maketext' ) ) {
+  require TUI::Objects::StrListMaker;
+  my $resourceClass = $TUI::Objects::StrListMaker::resourceClass;
+  my $includePath   = $TUI::Objects::StrListMaker::includePath;
+
+  unless ( $resourceClass->isa('Locale::Maketext') ) {
     no strict 'refs';
     push @{"${resourceClass}::ISA"}, 'Locale::Maketext';
   }
 
-  # Load the string-list resource for the specified tag
-  my $includePath = $TUI::Objects::StrListMaker::includePath;
-  local @INC = ( $includePath, @INC );
-  my $handle = $resourceClass->get_handle( $tag )
-    or Carp::croak( "No string resource '$tag' in $resourceClass" );
+  my $modulePrefix = $resourceClass;
+  $modulePrefix =~ s{::}{/}g;
+  $modulePrefix .= '/';
 
-  # Empty string for missing keys
+  my $hook = sub {
+    my ( $hook, $filename ) = @_;
+
+    return
+      unless index( $filename, $modulePrefix ) == 0
+      && $filename =~ /\.pm\z/;
+
+    my $language = substr( $filename, length $modulePrefix, -length '.pm' );
+    return 
+      if $language =~ m{/};
+
+    # This decodes Maketext's virtual class suffix only.
+    # It does not modify the original language tag or PO filename.
+    $language =~ tr/_/-/;
+
+    opendir my $dh, $includePath
+      or return;
+
+    my $poFile;
+    while ( defined( my $name = readdir $dh ) ) {
+      next unless $name =~ /\A(.+)\.po\z/;
+      my $candidate = $1;
+
+      next
+        unless I18N::LangTags::is_language_tag( $candidate );
+
+      if ( I18N::LangTags::same_language_tag( $candidate, $language ) ) {
+        $poFile = File::Spec->catfile( $includePath, $name );
+        last;
+      }
+    }
+
+    closedir $dh;
+
+    return 
+      unless defined $poFile;
+
+    my $entries = Locale::PO->load_file_asarray( $poFile, 'UTF-8' ) 
+      or Carp::croak( "Could not read string-list resource '$poFile'" );
+
+    my %lexicon;
+    for my $entry ( @$entries ) {
+      next if $entry->obsolete();
+      next if $entry->fuzzy();
+
+      my $key = $entry->dequote( $entry->msgid() );
+
+      next unless length $key;
+
+      $key =~ /\A(?:0|[1-9][0-9]*)\z/ && $key <= 65535
+        or Carp::croak( "Invalid string ID '$key' in '$poFile'" );
+
+      my $quoted = $entry->msgstr();
+      next unless defined $quoted;
+
+      my $string = $entry->dequote( $quoted );
+      next unless length $string;
+
+      # Escape Maketext special characters: ~, [, and ]
+      $string =~ s/~(?=[~\[\]])/~~/g;
+      $string =~ s/([\[\]])/~$1/g;
+  
+      $lexicon{$key} = $string;
+    }
+
+    my $package = $filename;
+    $package =~ s{[/\\]}{::}g;
+    $package =~ s{\.pm\z}{};
+
+    {
+      no strict 'refs';
+      @{"${package}::ISA"} = ( $resourceClass )
+        unless $package->isa( $resourceClass );
+      %{"${package}::Lexicon"} = %lexicon;
+    }
+
+    open my $fh, '<', \"1;\n"
+      or Carp::croak( "Could not construct string-list class '$package': $!" );
+
+    return $fh;
+  };
+
+  local @INC = ( $hook, @INC );
+  local %INC = %INC;
+
+  # Force language classes of this resource class through the hook.
+  delete @INC{
+    grep { index( $_, $modulePrefix ) == 0 && /\.pm\z/ } keys %INC
+  };
+
+  my $handle = $resourceClass->get_handle( @$tags )
+    or Carp::croak( "No string resource in $resourceClass" );
+
   $handle->fail_with( sub { '' } );
-
   $self->{handle} = $handle;
+
   return $self;
-}
+};
 
 sub write :method {    # void ($os)
   state $sig = signature(
@@ -103,7 +198,7 @@ sub write :method {    # void ($os)
   my ( $self, $os ) = $sig->( @_ );
   assert ( Storable::is_storing );
   assert ( is_Object $self->{handle} );
-  $os->put( $self->{handle}->language_tag() );
+  ...;
   return;
 }
 
@@ -126,29 +221,6 @@ sub build {    # $obj ()
   return $class->new();
 }
 
-sub STORABLE_freeze {    # @list ($cloning)
-  my ( $self, $cloning ) = @_;
-  assert ( is_Object $self );
-  assert ( is_Bool $cloning );
-  assert ( not $cloning );
-
-  my $stream = TStream->new();
-  $self->write( $stream );
-  return freeze $stream;
-}
-
-sub STORABLE_attach {    # $obj ($cloning, $serialized)
-  my ( $class, $cloning, $serialized ) = @_;
-  assert ( is_Str $class );
-  assert ( is_Bool $cloning );
-  assert ( is_Str $serialized );
-  assert ( not $cloning );
-
-  my $self = $class->build();
-  my $stream = thaw $serialized;
-  return $self->read( $stream );
-}
-
 1;
 
 __END__
@@ -166,17 +238,22 @@ TUI::Objects::StringList - read-only lookup of strings by numeric key
 
 =head1 SYNOPSIS
 
+  use Storable qw( freeze thaw );
   use TUI::Objects;
 
-  my $strings = new_TStringList();
-  $strings->load('en');
+  my $maker = new_TStrListMaker(128, 16);
+  $maker->put(1, 'Hello');
+  my $strings = thaw( freeze($maker) );
   my $text = $strings->get(1);
 
 =head1 DESCRIPTION
 
 C<TStringList> provides read-only access to strings indexed by nonnegative
-integer keys. A lookup for a key that is not present returns the empty
-string. Use L</load> to load and select a language resource by tag.
+integer keys. A lookup for a key that is not present returns the empty string.
+
+String resources are language-specific. A C<TStringList> can be obtained by
+restoring a serialized L<TStrListMaker|TUI::Objects::StrListMaker>, or a
+language resource can be selected explicitly with L</load>.
 
 =head1 METHODS
 
@@ -184,22 +261,24 @@ string. Use L</load> to load and select a language resource by tag.
 
   my $string = $strings->get($key);
 
-Returns the L<Locale::Maketext> result for the nonnegative integer C<$key>, or
-the empty string if no string is associated with that key.
+Returns the string associated with the nonnegative integer C<$key>, or the
+empty string if no string is associated with that key.
 
-For straightforward application use, this Perl method follows the Pascal
-Turbo Vision 2.0 form C<Get(Key): String> rather than the C++ output-parameter
-form C<get(char *dest, ushort key)>.
+B<Note:> For straightforward use, this Perl method follows the Pascal
+I<Turbo Vision 2.0> form C<Get(Key): String> rather than the C++ output-
+parameter form C<get(char *dest, ushort key)>.
 
 =head2 load
 
-  $strings->load($tag);
+  $strings->load(@tags);
 
-Loads and selects a language resource for C<$tag>, returning the
-C<TStringList> object. The base path and resource class are configured by
-C<$includePath> and C<$resourceClass>. An exception is raised if no resource 
-handle can be obtained. See also 
-L<TStrListMaker configuration|TUI::Objects::StrListMaker/VARIABLES>.
+Loads and selects the first available language resource for C<@tags> and
+returns the C<TStringList> object. If no tags are given, the preferred
+language is detected automatically.
+
+Resources are read from PO files beneath 
+L<TUI::Objects::StrListMaker/"$includePath">. An exception is raised if no 
+suitable language resource is available.
 
 =head1 SEE ALSO
 
