@@ -15,9 +15,15 @@ our @EXPORT = qw(
   new_TReport
 );
 
+use Encode;
 use TUI::toolkit;
 use TUI::toolkit::Types qw( :Object );
 
+use TUI::Common::Locale (
+  Decode   => 0,
+  Encoding => 'cp437',
+  Style    => 'gettext',
+);
 use TUI::Drivers::Const qw( evBroadcast );
 use TUI::Gadgets::Const qw(
   cmAsciiTableCmdBase
@@ -46,8 +52,11 @@ sub draw {    # void ()
   my $color = $self->getColor( 6 );
   my $code  = $self->{asciiChar};
   my $char  = $code == 0 ? ' ' : chr( $code );
-  my $str   = sprintf( "  Char: %s Decimal: %3d Hex %2X     ",
-    $char, $code, $code );
+  my $str   = loc( "  Char: %1 Decimal: %2 Hex %3     ",
+    Encode::decode( cp437 => $char ), 
+    sprintf( '%3d', $code ), 
+    sprintf( '%2X', $code )
+  );
 
   $buf->moveStr( 0, $str, $color );
   $self->writeLine( 0, 0, 32, 1, $buf );

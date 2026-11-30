@@ -22,6 +22,11 @@ use TUI::toolkit::Types qw(
   :types
 );
 
+use TUI::Common::Locale (
+  Decode   => 0,
+  Encoding => 'cp437',
+  Style    => 'gettext',
+);
 use TUI::Dialogs::Const qw(
   bfDefault
   bfNormal
@@ -67,7 +72,7 @@ sub BUILDARGS {    # \%args (%args)
   local $Carp::CarpLevel = $Carp::CarpLevel + 1;
   return $class->SUPER::BUILDARGS(
     bounds => TRect->new( ax => 0, ay => 0, bx => 34, by => 12 ), 
-    title  => "Mouse options", 
+    title  => loc("Mouse options"), 
   );
 }
 
@@ -89,27 +94,27 @@ sub BUILD {    # void (\%args)
   $r = TRect->new( ax => 2, ay => 2, bx => 21, by => 3 );
   $self->insert( TLabel->new(
     bounds => $r,
-    text   => "~M~ouse double click",
+    text   => loc("~M~ouse double click"),
     link   => $self->{mouseScrollBar},
   ));
 
   $r = TRect->new( ax => 3, ay => 3, bx => 30, by => 4 );
   $self->insert( TClickTester->new(
     bounds => $r,
-    text   => "Fast       Medium      Slow",
+    text   => loc("Fast       Medium      Slow"),
   ));
 
   $r = TRect->new( ax => 3, ay => 6, bx => 30, by => 7 );
   $self->insert( TCheckBoxes->new(
     bounds  => $r,
-    strings => new_TSItem( "~R~everse mouse buttons", undef ),
+    strings => new_TSItem( loc("~R~everse mouse buttons"), undef ),
   ));
   $self->{oldDelay} = $TUI::Drivers::EventQueue::doubleDelay;
 
   $r = TRect->new( ax => 9, ay => 9, bx => 19, by => 11 );
   $self->insert( TButton->new( 
     bounds  => $r,
-    title   => "O~K~", 
+    title   => loc("O~K~"), 
     command => cmOK, 
     flags   => bfDefault,
   ));
@@ -117,7 +122,7 @@ sub BUILD {    # void (\%args)
   $r = TRect->new( ax => 21, ay => 9, bx => 31, by => 11 );
   $self->insert( TButton->new(
     bounds  => $r,
-    title   => "Cancel", 
+    title   => loc("Cancel"), 
     command => cmCancel, 
     flags   => bfNormal,
   ));

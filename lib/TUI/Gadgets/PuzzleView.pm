@@ -21,6 +21,11 @@ use TUI::toolkit::Types qw(
   :types
 );
 
+use TUI::Common::Locale (
+  Decode   => 0,
+  Encoding => 'cp437',
+  Style    => 'gettext',
+);
 use TUI::Drivers::Const qw(
   :evXXXX
   kbDown
@@ -120,12 +125,17 @@ sub draw {    # void ()
   my ( $self ) = $sig->( @_ );
 
   my $colorBack = $self->getColor( 1 );
-  my @color     = ( $colorBack, $self->{solved} ? $colorBack : $self->getColor( 2 ) );
-  my $buf       = TDrawBuffer->new();
+  my @color = ( $colorBack, $self->{solved} 
+                  ? $colorBack 
+                  : $self->getColor( 2 ) 
+              );
+  my $buf = TDrawBuffer->new();
 
   for my $i ( 0 .. 3 ) {
     $buf->moveChar( 0, ' ', $colorBack, 18 );
-    $buf->moveStr( 13, 'Move', $colorBack ) if $i == 1;
+    state $move = loc('Move');
+    $buf->moveStr( 13, $move, $colorBack )
+      if $i == 1;
     $buf->moveStr( 14, sprintf( '%d', $self->{moves} ), $colorBack ) if $i == 2;
     for my $j ( 0 .. 3 ) {
       my $tile = $self->{board}[ $i * 4 + $j ];

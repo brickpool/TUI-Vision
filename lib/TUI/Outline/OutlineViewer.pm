@@ -24,6 +24,7 @@ use TUI::toolkit::Types qw(
   :types
 );
 
+use TUI::Common::Text;
 use TUI::Drivers::Const qw(
   :evXXXX
   :kbXXXX
@@ -49,6 +50,9 @@ sub name() { 'TOutlineViewer' }
 sub new_TOutlineViewer { __PACKAGE__->from(@_) }
 
 extends TScroller;
+
+# declare global variables
+our $graphChars;
 
 # public attributes
 has foc => ( is => 'rw', default => 0 );
@@ -213,7 +217,6 @@ sub getGraph {    # $graph ($level, $lines, $flags)
   my ( $self, $level, $lines, $flags ) = $sig->( @_ );
   my $levelWidth = 3;
   my $endWidth   = $levelWidth;
-  my $graphChars = "\x20\xB3\xC3\xC0\xC4\xC4+\xC4";
   return $self->createGraph(
     $level, $lines, $flags, $levelWidth, $endWidth, $graphChars );
 }
@@ -852,6 +855,15 @@ keyboard and mouse navigation, and expands or retracts nodes.
 The explicit disposal of nodes is not needed. Memory of the node tree is
 managed by Perl reference counting. Streaming is supported through Storable
 serialization.
+
+=head1 VARIABLES
+
+=head2 $graphChars
+
+The eight-character string that L</getGraph> passes to L</createGraph> for
+drawing outline graphs. Its characters are in order: level filler,
+level mark, end first, end first last child, end filler, end child, retracted,
+and expanded. 
 
 =head1 ATTRIBUTES
 
