@@ -24,6 +24,7 @@ use TUI::toolkit::Types qw(
   :types
 );
 
+use TUI::Common::Locale;
 use TUI::Gadgets::CalendarView;
 use TUI::Objects::Rect;
 use TUI::Views::Const qw(
@@ -50,7 +51,7 @@ sub BUILDARGS {    # \%args (%args)
   local $Carp::CarpLevel = $Carp::CarpLevel + 1;
   return $class->SUPER::BUILDARGS(
     bounds => TRect->new( ax => 1, ay => 1, bx => 23, by => 11 ),
-    title  => 'Calendar',
+    title  => loc('Calendar'),
     number => wnNoNumber,
   );
 }

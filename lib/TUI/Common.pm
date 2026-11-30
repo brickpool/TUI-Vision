@@ -12,11 +12,13 @@ our $AUTHORITY = 'cpan:BRICKPOOL';
 use Import::Into;
 
 use TUI::Common::Const;
+use TUI::Common::Locale;
 use TUI::Common::Text;
 
 sub import {
   my $target = caller;
   TUI::Common::Const->import::into( $target, qw( :all ) );
+  TUI::Common::Locale->import::into( $target, qw( :all ) );
 }
 
 sub unimport {
@@ -42,11 +44,25 @@ TUI::Common - common constants and text resources
 
 =head1 DESCRIPTION
 
-C<TUI::Common> loads L<TUI::Common::Const> and L<TUI::Common::Text>.
-Using this module imports all constants from L<TUI::Common::Const> into the
-calling package. The text globals are initialized in their original packages
-and are not imported. C<no TUI::Common> does not remove the imported
-constants.
+C<TUI::Common> provides common constants, localization functions, and shared
+text resources for the L<TUI::Vision> framework.
+
+This module loads common functionality from several components, including:
+
+=over 4
+
+=item * L<TUI::Common::Const> -
+System-wide constants, imported into the calling package.
+
+=item * L<TUI::Common::Locale> -
+The C<loc> and C<loc_lang> localization functions, imported into the calling
+package.
+
+=item * L<TUI::Common::Text> -
+Shared text and character resources, initialized in their respective packages
+but not imported.
+
+=back
 
 =head1 AUTHORS
 

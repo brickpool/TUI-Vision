@@ -219,6 +219,7 @@ inventory.
   $frameChars          TFrame                 Frame drawing characters
   $frameChars          TMenuView              Menu frame drawing characters
 
+  $graphChars          TOutlineViewer         Outline graph characters
   $graphics            TDirListBox            Directory tree graphics characters
   $groupText           TColorDialog           Color group label
 

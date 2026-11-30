@@ -28,6 +28,7 @@ use TUI::toolkit::Types qw(
 );
 
 use TUI::Common::Const qw( EOS );
+use TUI::Common::Locale;
 use TUI::Gadgets::Const qw( maxLineLength );
 use TUI::Gadgets::LineCollection;
 use TUI::Memory qw( lowMemory );
@@ -148,7 +149,7 @@ sub readFile {    # void ($fName)
   $self->{fileLines} = TLineCollection->new( limit => 5, delta => 5 );
   my $fileToView = IO::File->new( $fName, 'r' );
   if ( !defined $fileToView ) {
-    messageBox( "Invalid drive or directory", mfError | mfOKButton );
+    messageBox( loc("Invalid drive or directory"), mfError | mfOKButton );
     $self->{isValid} = false;
   }
   else {

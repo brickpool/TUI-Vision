@@ -21,6 +21,7 @@ use TUI::toolkit::Types qw(
   :types
 );
 
+use TUI::Common::Locale;
 use TUI::Drivers::Const qw(
   :evXXXX
   kbDown
@@ -43,7 +44,7 @@ extends TView;
 
 my @monthNames = (
   '',
-  qw(
+  map { loc($_) } qw(
     January February March April May June
     July August September October November December
   ),
@@ -128,6 +129,7 @@ sub draw {    # void ()
   my $month     = $self->{month};
   my $year      = $self->{year};
   my $buf       = TDrawBuffer->new();
+  state $wday = [ map { loc($_) } qw(Su Mo Tu We Th Fr Sa) ];
 
   my $current = 1 - $dayOfWeek->( 1, $month, $year );
   my $days    = $daysInMonth[ $month ]
@@ -141,7 +143,7 @@ sub draw {    # void ()
   $self->writeLine( 0, 0, 22, 1, $buf );
 
   $buf->moveChar( 0, ' ', $color, 22 );
-  $buf->moveStr( 0, 'Su Mo Tu We Th Fr Sa', $color );
+  $buf->moveStr( 0, join(' ', @$wday), $color );
   $self->writeLine( 0, 1, 22, 1, $buf );
 
   for my $i ( 1 .. 6 ) {

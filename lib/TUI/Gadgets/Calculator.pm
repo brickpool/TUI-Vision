@@ -24,7 +24,8 @@ use TUI::toolkit::Types qw(
   :types
 );
 
-use TUI::Dialogs::Button;
+use TUI::Common::Locale;
+  use TUI::Dialogs::Button;
 use TUI::Dialogs::Const qw(
   bfBroadcast
   bfNormal
@@ -63,7 +64,7 @@ sub BUILDARGS {    # \%args (%args)
   local $Carp::CarpLevel = $Carp::CarpLevel + 1;
   return $class->SUPER::BUILDARGS(
     bounds => TRect->new( ax => 5, ay => 3, bx => 29, by => 18 ),
-    title  => "Calculator",
+    title  => loc("Calculator"),
   );
 }
 
