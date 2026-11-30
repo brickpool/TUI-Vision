@@ -12,22 +12,22 @@
 #
 package TVDemo;
 use 5.010;
+use strict;
+use warnings;
 
-use TUI::Objects;
-use TUI::Menus;
-use TUI::Drivers;
-use TUI::App;
-use TUI::Views;
-use TUI::Dialogs;
-use TUI::Gadgets;
-use TUI::ColorSel;
-use TUI::StdDlg;
-use TUI::MsgBox;
-use TUI::Help;
 use FindBin qw( $Bin );
+use Storable qw( store_fd retrieve_fd );
 
 use TUI::toolkit;
-use Storable qw( store_fd retrieve_fd );
+use TUI::Vision;
+use TUI::Common::Locale (
+  Class    => 'TVDemo',
+  Style    => 'gettext',
+  Subclass => 'L10N',
+  Path     => "$FindBin::Bin/locale",
+  Decode   => 0,
+  Encoding => 'cp437',
+);
 
 sub ::new_TVDemo { __PACKAGE__->new( argc => shift, argv => shift ) }
 
@@ -221,8 +221,8 @@ sub initStatusLine {
 
   return new_TStatusLine( $r,
     new_TStatusDef( 0, 50 ) +
-      new_TStatusItem( "~F1~ Help", kbF1,  cmHelp ) +
-      new_TStatusItem( "~Alt-X~ Exit", kbAltX, cmQuit ) +
+      new_TStatusItem( loc("~F1~ Help"), kbF1,  cmHelp ) +
+      new_TStatusItem( loc("~Alt-X~ Exit"), kbAltX, cmQuit ) +
       new_TStatusItem( '', kbShiftDel, cmCut ) +
       new_TStatusItem( '', kbCtrlIns, cmCopy ) +
       new_TStatusItem( '', kbShiftIns, cmPaste ) +
@@ -257,12 +257,12 @@ sub retrieveDesktop {    # void ()
   my ( $self ) = @_;
 
   unless ( -e DESKTOP_FILENAME ) {
-    messageBox( 'Could not find desktop file', mfOKButton | mfError );
+    messageBox( loc('Could not find desktop file'), mfOKButton | mfError );
     return;
   }
   my $f;
   unless ( open $f, '<:raw', DESKTOP_FILENAME ) {
-    messageBox( 'Could not open desktop file', mfOKButton | mfError );
+    messageBox( loc('Could not open desktop file'), mfOKButton | mfError );
     return;
   }
   my $ok = eval {
@@ -272,7 +272,7 @@ sub retrieveDesktop {    # void ()
   };
   close $f;
   unless ( $ok ) {
-    messageBox( 'Error reading desktop file', mfOKButton | mfError );
+    messageBox( loc('Error reading desktop file'), mfOKButton | mfError );
   }
   return;
 }
@@ -296,7 +296,7 @@ sub saveDesktop {    # void ()
   };
   close $f;
   unless ( $ok ) {
-    messageBox( "Could not create " . DESKTOP_FILENAME . ".", 
+    messageBox( loc( "Could not create %1.", DESKTOP_FILENAME ), 
       mfOKButton | mfError );
     unlink DESKTOP_FILENAME;
   }
@@ -344,7 +344,7 @@ sub shell {
   return unless 
     THardwareInfo->isa( 'TUI::Drivers::HardwareInfo::Win32' );
   $self->suspend();
-  print "Type EXIT to return...\n";
+  print loc("Type EXIT to return...\n");
   system( $ENV{COMSPEC} );
   $self->resume();
   $self->redraw();
@@ -453,7 +453,7 @@ sub handleEvent {
 
 sub aboutDlgBox {
   my ( $self ) = @_;
-  my $aboutBox = new_TDialog( new_TRect( 0, 0, 39, 13 ), "About" );
+  my $aboutBox = new_TDialog( new_TRect( 0, 0, 39, 13 ), loc("About") );
 
   $aboutBox->insert(
     new_TStaticText(
@@ -466,7 +466,7 @@ sub aboutDlgBox {
   );
 
   $aboutBox->insert(
-    new_TButton( new_TRect( 14, 10, 26, 12 ), " OK", cmOK, bfDefault ) );
+    new_TButton( new_TRect( 14, 10, 26, 12 ), loc(" OK"), cmOK, bfDefault ) );
 
   $aboutBox->{options} |= ofCentered;
 
@@ -557,99 +557,99 @@ sub setPalette {
 sub colors {
   my ( $self ) = @_;
   my $group1 =
-    new_TColorGroup( "Desktop" ) +
-      new_TColorItem( "Color",             1 )+
+    new_TColorGroup( loc("Desktop") ) +
+      new_TColorItem( loc("Color"),             1 )+
 
-    new_TColorGroup( "Menus") +
-      new_TColorItem( "Normal",            2 )+
-      new_TColorItem( "Disabled",          3 )+
-      new_TColorItem( "Shortcut",          4 )+
-      new_TColorItem( "Selected",          5 )+
-      new_TColorItem( "Selected disabled", 6 )+
-      new_TColorItem( "Shortcut selected", 7
+    new_TColorGroup( loc("Menus") ) +
+      new_TColorItem( loc("Normal"),            2 )+
+      new_TColorItem( loc("Disabled"),          3 )+
+      new_TColorItem( loc("Shortcut"),          4 )+
+      new_TColorItem( loc("Selected"),          5 )+
+      new_TColorItem( loc("Selected disabled"), 6 )+
+      new_TColorItem( loc("Shortcut selected"), 7
     );
 
   my $group2 =
-    new_TColorGroup( "Dialogs/Calc") +
-      new_TColorItem( "Frame/background",  33 )+
-      new_TColorItem( "Frame icons",       34 )+
-      new_TColorItem( "Scroll bar page",   35 )+
-      new_TColorItem( "Scroll bar icons",  36 )+
-      new_TColorItem( "Static text",       37 )+
+    new_TColorGroup( loc("Dialogs/Calc") ) +
+      new_TColorItem( loc("Frame/background"),  33 )+
+      new_TColorItem( loc("Frame icons"),       34 )+
+      new_TColorItem( loc("Scroll bar page"),   35 )+
+      new_TColorItem( loc("Scroll bar icons"),  36 )+
+      new_TColorItem( loc("Static text"),       37 )+
 
-      new_TColorItem( "Label normal",      38 )+
-      new_TColorItem( "Label selected",    39 )+
-      new_TColorItem( "Label shortcut",    40
+      new_TColorItem( loc("Label normal"),      38 )+
+      new_TColorItem( loc("Label selected"),    39 )+
+      new_TColorItem( loc("Label shortcut"),    40
     );
 
   my $item_coll1 =
-    new_TColorItem( "Button normal",     41 )+
-    new_TColorItem( "Button default",    42 )+
-    new_TColorItem( "Button selected",   43 )+
-    new_TColorItem( "Button disabled",   44 )+
-    new_TColorItem( "Button shortcut",   45 )+
-    new_TColorItem( "Button shadow",     46 )+
-    new_TColorItem( "Cluster normal",    47 )+
-    new_TColorItem( "Cluster selected",  48 )+
-    new_TColorItem( "Cluster shortcut",  49
+    new_TColorItem( loc("Button normal"),     41 )+
+    new_TColorItem( loc("Button default"),    42 )+
+    new_TColorItem( loc("Button selected"),   43 )+
+    new_TColorItem( loc("Button disabled"),   44 )+
+    new_TColorItem( loc("Button shortcut"),   45 )+
+    new_TColorItem( loc("Button shadow"),     46 )+
+    new_TColorItem( loc("Cluster normal"),    47 )+
+    new_TColorItem( loc("Cluster selected"),  48 )+
+    new_TColorItem( loc("Cluster shortcut"),  49
   );
 
   my $item_coll2 =
-    new_TColorItem( "Input normal",      50 )+
-    new_TColorItem( "Input selected",    51 )+
-    new_TColorItem( "Input arrow",       52 )+
+    new_TColorItem( loc("Input normal"),      50 )+
+    new_TColorItem( loc("Input selected"),    51 )+
+    new_TColorItem( loc("Input arrow"),       52 )+
 
-    new_TColorItem( "History button",    53 )+
-    new_TColorItem( "History sides",     54 )+
-    new_TColorItem( "History bar page",  55 )+
-    new_TColorItem( "History bar icons", 56 )+
+    new_TColorItem( loc("History button"),    53 )+
+    new_TColorItem( loc("History sides"),     54 )+
+    new_TColorItem( loc("History bar page"),  55 )+
+    new_TColorItem( loc("History bar icons"), 56 )+
 
-    new_TColorItem( "List normal",       57 )+
-    new_TColorItem( "List focused",      58 )+
-    new_TColorItem( "List selected",     59 )+
-    new_TColorItem( "List divider",      60 )+
+    new_TColorItem( loc("List normal"),       57 )+
+    new_TColorItem( loc("List focused"),      58 )+
+    new_TColorItem( loc("List selected"),     59 )+
+    new_TColorItem( loc("List divider"),      60 )+
 
-    new_TColorItem( "Information pane",  61
+    new_TColorItem( loc("Information pane"),  61
   );
 
   $group2 = $group2 + $item_coll1 + $item_coll2;
 
   my $group3 =
-    new_TColorGroup( "Viewer") +
-      new_TColorItem( "Frame passive",      8 )+
-      new_TColorItem( "Frame active",       9 )+
-      new_TColorItem( "Frame icons",       10 )+
-      new_TColorItem( "Scroll bar page",   11 )+
-      new_TColorItem( "Scroll bar icons",  12 )+
-      new_TColorItem( "Text",              13 )+
-    new_TColorGroup( "Puzzle" )+
-      new_TColorItem( "Frame passive",      8 )+
-      new_TColorItem( "Frame active",       9 )+
-      new_TColorItem( "Frame icons",       10 )+
-      new_TColorItem( "Scroll bar page",   11 )+
-      new_TColorItem( "Scroll bar icons",  12 )+
-      new_TColorItem( "Normal text",       13 )+
-      new_TColorItem( "Highlighted text",  14
+    new_TColorGroup( loc("Viewer") ) +
+      new_TColorItem( loc("Frame passive"),      8 )+
+      new_TColorItem( loc("Frame active"),       9 )+
+      new_TColorItem( loc("Frame icons"),       10 )+
+      new_TColorItem( loc("Scroll bar page"),   11 )+
+      new_TColorItem( loc("Scroll bar icons"),  12 )+
+      new_TColorItem( loc("Text"),              13 )+
+    new_TColorGroup( loc("Puzzle") )+
+      new_TColorItem( loc("Frame passive"),      8 )+
+      new_TColorItem( loc("Frame active"),       9 )+
+      new_TColorItem( loc("Frame icons"),       10 )+
+      new_TColorItem( loc("Scroll bar page"),   11 )+
+      new_TColorItem( loc("Scroll bar icons"),  12 )+
+      new_TColorItem( loc("Normal text"),       13 )+
+      new_TColorItem( loc("Highlighted text"),  14
     );
 
 
   my $group4 =
-    new_TColorGroup( "Calendar") +
-      new_TColorItem( "Frame passive",     16 )+
-      new_TColorItem( "Frame active",      17 )+
-      new_TColorItem( "Frame icons",       18 )+
-      new_TColorItem( "Scroll bar page",   19 )+
-      new_TColorItem( "Scroll bar icons",  20 )+
-      new_TColorItem( "Normal text",       21 )+
-      new_TColorItem( "Current day",       22 )+
+    new_TColorGroup( loc("Calendar") ) +
+      new_TColorItem( loc("Frame passive"),     16 )+
+      new_TColorItem( loc("Frame active"),      17 )+
+      new_TColorItem( loc("Frame icons"),       18 )+
+      new_TColorItem( loc("Scroll bar page"),   19 )+
+      new_TColorItem( loc("Scroll bar icons"),  20 )+
+      new_TColorItem( loc("Normal text"),       21 )+
+      new_TColorItem( loc("Current day"),       22 )+
 
-    new_TColorGroup( "Ascii table") +
-      new_TColorItem( "Frame passive",     24 )+
-      new_TColorItem( "Frame active",      25 )+
-      new_TColorItem( "Frame icons",       26 )+
-      new_TColorItem( "Scroll bar page",   27 )+
-      new_TColorItem( "Scroll bar icons",  28 )+
-      new_TColorItem( "Text",              29
+    new_TColorGroup( loc("Ascii table") ) +
+      new_TColorItem( loc("Frame passive"),     24 )+
+      new_TColorItem( loc("Frame active"),      25 )+
+      new_TColorItem( loc("Frame icons"),       26 )+
+      new_TColorItem( loc("Scroll bar page"),   27 )+
+      new_TColorItem( loc("Scroll bar icons"),  28 )+
+      new_TColorItem( loc("Text"),              29
     );
 
 
@@ -696,7 +696,8 @@ sub mouse {
 sub openFile {
   my ( $self, $fileSpec ) = @_;
   my $d = $self->validView(
-    new_TFileDialog( $fileSpec, "Open a File", "~N~ame", fdOpenButton, 100 ) );
+    new_TFileDialog( $fileSpec, loc("Open a File"), loc("~N~ame"), 
+      fdOpenButton, 100 ) );
   if ( $d && $deskTop->execView( $d ) != cmCancel ) {
     my $fileName;
     $d->getFileName( $fileName );
@@ -714,7 +715,7 @@ sub openFile {
 #
 
 sub outOfMemory {
-  messageBox( "Not enough memory available to complete operation.",
+  messageBox( loc("Not enough memory available to complete operation."),
     mfError | mfOKButton );
   return;
 }
@@ -810,41 +811,45 @@ sub initMenuBar {
   
   my $sub1 = 
     new_TSubMenu( "~\360~", 0, hcSystem ) +
-      new_TMenuItem( "~V~ideo mode", cmVideoMode, kbNoKey, hcNoContext, "" ) +
+      new_TMenuItem( loc("~V~ideo mode"), cmVideoMode, kbNoKey, 
+        hcNoContext, "" ) +
       newLine() +
-      new_TMenuItem( "~A~bout...", cmAboutCmd, kbNoKey, hcSAbout ) +
+      new_TMenuItem( loc("~A~bout..."), cmAboutCmd, kbNoKey, hcSAbout ) +
       newLine() +
-      new_TMenuItem( "~P~uzzle", cmPuzzleCmd, kbNoKey, hcSPuzzle ) +
-      new_TMenuItem( "Ca~l~endar", cmCalendarCmd, kbNoKey, hcSCalendar ) +
-      new_TMenuItem( "Ascii ~T~able", cmAsciiCmd, kbNoKey, hcSAsciiTable ) +
-      new_TMenuItem( "~C~alculator", cmCalcCmd, kbNoKey, hcCalculator ) +
-      new_TMenuItem( "~E~vent Viewer", cmEventViewCmd, kbAlt0, hcNoContext, 
-        "Alt-0" );
+      new_TMenuItem( loc("~P~uzzle"), cmPuzzleCmd, kbNoKey, hcSPuzzle ) +
+      new_TMenuItem( loc("Ca~l~endar"), cmCalendarCmd, kbNoKey, hcSCalendar ) +
+      new_TMenuItem( loc("Ascii ~T~able"), cmAsciiCmd, kbNoKey, 
+        hcSAsciiTable ) +
+      new_TMenuItem( loc("~C~alculator"), cmCalcCmd, kbNoKey, hcCalculator ) +
+      new_TMenuItem( loc("~E~vent Viewer"), cmEventViewCmd, kbAlt0, 
+        hcNoContext, "Alt-0" );
 
   my $sub2 =
-    new_TSubMenu( "~F~ile", 0, hcFile ) +
-      new_TMenuItem( "~O~pen...", cmOpenCmd, kbF3, hcFOpen, "F3" ) +
-      new_TMenuItem( "~C~hange Dir...", cmChDirCmd, kbNoKey, hcFChangeDir ) +
+    new_TSubMenu( loc("~F~ile"), 0, hcFile ) +
+      new_TMenuItem( loc("~O~pen..."), cmOpenCmd, kbF3, hcFOpen, "F3" ) +
+      new_TMenuItem( loc("~C~hange Dir..."), cmChDirCmd, kbNoKey, 
+        hcFChangeDir ) +
       newLine() +
-      new_TMenuItem( "~D~OS Shell", cmDOS_Cmd, kbNoKey, hcFDosShell ) +
-      new_TMenuItem( "E~x~it", cmQuit, kbAltX, hcFExit, "Alt-X" );
+      new_TMenuItem( loc("~D~OS Shell"), cmDOS_Cmd, kbNoKey, hcFDosShell ) +
+      new_TMenuItem( loc("E~x~it"), cmQuit, kbAltX, hcFExit, "Alt-X" );
 
   my $sub3 =
-    new_TSubMenu( "~W~indows", 0, hcWindows ) +
-      new_TMenuItem( "~R~esize/move", cmResize, kbCtrlF5, hcWSizeMove, 
+    new_TSubMenu( loc("~W~indows"), 0, hcWindows ) +
+      new_TMenuItem( loc("~R~esize/move"), cmResize, kbCtrlF5, hcWSizeMove, 
         "Ctrl-F5" ) +
-      new_TMenuItem( "~Z~oom", cmZoom, kbF5, hcWZoom, "F5" ) +
-      new_TMenuItem( "~N~ext", cmNext, kbF6, hcWNext, "F6" ) +
-      new_TMenuItem( "~C~lose", cmClose, kbAltF3, hcWClose, "Alt-F3" ) +
-      new_TMenuItem( "~T~ile", cmTile, kbNoKey, hcWTile ) +
-      new_TMenuItem( "C~a~scade", cmCascade, kbNoKey, hcWCascade );
+      new_TMenuItem( loc("~Z~oom"), cmZoom, kbF5, hcWZoom, "F5" ) +
+      new_TMenuItem( loc("~N~ext"), cmNext, kbF6, hcWNext, "F6" ) +
+      new_TMenuItem( loc("~C~lose"), cmClose, kbAltF3, hcWClose, "Alt-F3" ) +
+      new_TMenuItem( loc("~T~ile"), cmTile, kbNoKey, hcWTile ) +
+      new_TMenuItem( loc("C~a~scade"), cmCascade, kbNoKey, hcWCascade );
 
   my $sub4 =
-    new_TSubMenu( "~O~ptions", 0, hcOptions ) +
-      new_TMenuItem( "~M~ouse...", cmMouseCmd, kbNoKey, hcOMouse ) +
-      new_TMenuItem( "~C~olors...", cmColorCmd, kbNoKey, hcOColors ) +
-      new_TMenuItem( "~S~ave desktop", cmSaveCmd, kbNoKey, hcOSaveDesktop ) +
-      new_TMenuItem( "~R~etrieve desktop", cmRestoreCmd, kbNoKey, 
+    new_TSubMenu( loc("~O~ptions"), 0, hcOptions ) +
+      new_TMenuItem( loc("~M~ouse..."), cmMouseCmd, kbNoKey, hcOMouse ) +
+      new_TMenuItem( loc("~C~olors..."), cmColorCmd, kbNoKey, hcOColors ) +
+      new_TMenuItem( loc("~S~ave desktop"), cmSaveCmd, kbNoKey, 
+        hcOSaveDesktop ) +
+      new_TMenuItem( loc("~R~etrieve desktop"), cmRestoreCmd, kbNoKey, 
         hcORestoreDesktop );
 
   $r->{b}{y} = $r->{a}{y} + 1;

@@ -39,6 +39,7 @@ use TUI::Drivers::Const qw(
   evBroadcast
   evCommand
 );
+use TUI::Drivers::Util qw( cstrlen );
 use TUI::MsgBox::Const qw(
   mfError
   mfOKButton
@@ -123,7 +124,10 @@ sub BUILD {    # void (\%args)
   );
   $self->insert( $self->{dirInput} );
   $self->insert( TLabel->new(
-    bounds => TRect->new( ax => 2, ay => 2, bx => 17, by => 3 ),
+    bounds => TRect->new( 
+      ax => 2,                         ay => 2, 
+      bx => 3 + cstrlen($dirNameText), by => 3
+    ),
     text => $dirNameText,
     link => $self->{dirInput},
   ));
@@ -143,13 +147,16 @@ sub BUILD {    # void (\%args)
   );
   $self->insert( $self->{dirList} );
   $self->insert( TLabel->new(
-    bounds => TRect->new( ax => 2, ay => 5, bx => 17, by => 6 ),
+    bounds => TRect->new( 
+      ax => 2,                         ay => 5,
+      bx => 3 + cstrlen($dirTreeText), by => 6
+    ),
     text   => $dirTreeText,
     link   => $self->{dirList},
   ));
 
   $self->{okButton} = TButton->new( 
-    bounds  => TRect->new( ax => 35, ay => 3, bx => 46, by => 5 ),
+    bounds  => TRect->new( ax => 35, ay => 6, bx => 45, by => 8 ),
     title   => $okText, 
     command => cmOK, 
     flags   => bfDefault,

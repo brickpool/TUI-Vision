@@ -26,6 +26,11 @@ use TUI::toolkit::Types qw(
   :types
 );
 
+use TUI::Common::Locale (
+  Decode   => 0,
+  Encoding => 'cp437',
+  Style    => 'gettext',
+);
 use TUI::Drivers::Const qw(
   kbCtrlShift
   kbAltShift
@@ -65,10 +70,10 @@ has interior   => ( is => 'bare' );
 has scrollBar  => ( is => 'bare' );
 has out        => ( is => 'bare' );
 
-my $titles = [
+my $titles = [ map { loc($_) } (
   "Event Viewer", 
   "Event Viewer (Stopped)"
-];
+) ];
 
 # predeclare private methods
 my (

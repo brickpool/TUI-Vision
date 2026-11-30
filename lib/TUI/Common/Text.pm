@@ -1,7 +1,6 @@
 package TUI::Common::Text;
 # ABSTRACT: Turbo Vision text globals.
 
-use 5.010;
 use strict;
 use warnings;
 
@@ -10,6 +9,12 @@ $VERSION =~ tr/_//d;
 our $AUTHORITY = 'cpan:BRICKPOOL';
 
 no warnings 'once';
+
+use TUI::Common::Locale (
+  Decode   => 0,
+  Encoding => 'cp437',
+  Style    => 'gettext',
+);
 
 # We use the UnitedStates code page (cp437)
 
@@ -47,20 +52,20 @@ $TUI::Dialogs::History::icon = "\xDE~\x19~\xDD";    # cp437: "▐~↓~▌"
 $TUI::ColorSel::ColorSelector::icon = "\xDB";    # cp437: "█"
 
 $TUI::ColorSel::MonoSelector::button    = " ( ) ";
-$TUI::ColorSel::MonoSelector::normal    = "Normal";
-$TUI::ColorSel::MonoSelector::highlight = "Highlight";
-$TUI::ColorSel::MonoSelector::underline = "Underline";
-$TUI::ColorSel::MonoSelector::inverse   = "Inverse";
+$TUI::ColorSel::MonoSelector::normal    = loc("Normal");
+$TUI::ColorSel::MonoSelector::highlight = loc("Highlight");
+$TUI::ColorSel::MonoSelector::underline = loc("Underline");
+$TUI::ColorSel::MonoSelector::inverse   = loc("Inverse");
 
-$TUI::ColorSel::ColorDialog::colors     = "Colors";
-$TUI::ColorSel::ColorDialog::groupText  = "~G~roup";
-$TUI::ColorSel::ColorDialog::itemText   = "~I~tem";
-$TUI::ColorSel::ColorDialog::forText    = "~F~oreground";
-$TUI::ColorSel::ColorDialog::bakText    = "~B~ackground";
-$TUI::ColorSel::ColorDialog::textText   = "Text ";
-$TUI::ColorSel::ColorDialog::colorText  = "Color";
-$TUI::ColorSel::ColorDialog::okText     = "O~K~";
-$TUI::ColorSel::ColorDialog::cancelText = "Cancel";
+$TUI::ColorSel::ColorDialog::colors     = loc("Colors");
+$TUI::ColorSel::ColorDialog::groupText  = loc("~G~roup");
+$TUI::ColorSel::ColorDialog::itemText   = loc("~I~tem");
+$TUI::ColorSel::ColorDialog::forText    = loc("~F~oreground");
+$TUI::ColorSel::ColorDialog::bakText    = loc("~B~ackground");
+$TUI::ColorSel::ColorDialog::textText   = loc("Text ");
+$TUI::ColorSel::ColorDialog::colorText  = loc("Color");
+$TUI::ColorSel::ColorDialog::okText     = loc("O~K~");
+$TUI::ColorSel::ColorDialog::cancelText = loc("Cancel");
 
 $TUI::Dialogs::InputLine::rightArrow = "\x10";    # cp437: "►"
 $TUI::Dialogs::InputLine::leftArrow  = "\x11";    # cp437: "◄"
@@ -79,72 +84,76 @@ $TUI::StdDlg::DirListBox::pathDir   = "\xC0\xC4\xC2";    # cp437: "└─┬"
 $TUI::StdDlg::DirListBox::firstDir  = "\xC0\xC2\xC4";    # cp437: "└┬─"
 $TUI::StdDlg::DirListBox::middleDir = " \xC3\xC4";       # cp437: " ├─"
 $TUI::StdDlg::DirListBox::lastDir   = " \xC0\xC4";       # cp437: " └─"
-$TUI::StdDlg::DirListBox::drives    = "Drives";
+$TUI::StdDlg::DirListBox::drives    = loc("Drives");
 $TUI::StdDlg::DirListBox::graphics  = "\xC0\xC3\xC4";    # cp437: "└├─"
 
 $TUI::Editors::FileEditor::backupExt = '.BAK';
 
 # TVTEXT2.CPP
-$TUI::Validate::PXPictureValidator::errorMsg = "Error in picture format.\n %s";
-$TUI::Validate::FilterValidator::errorMsg    = "Invalid character in input";
-$TUI::Validate::RangeValidator::errorMsg = "Value not in the range %d to %d";
+$TUI::Validate::PXPictureValidator::errorMsg = 
+  loc("Error in picture format.\n %s");
+$TUI::Validate::FilterValidator::errorMsg = 
+  loc("Invalid character in input");
+$TUI::Validate::RangeValidator::errorMsg = 
+  loc("Value not in the range %d to %d");
 $TUI::Validate::StringLookupValidator::errorMsg =
-	"Input is not in list of valid strings";
+	loc("Input is not in list of valid strings");
 
 $TUI::Validate::RangeValidator::validUnsignedChars = "+0123456789";
 $TUI::Validate::RangeValidator::validSignedChars   = "+-0123456789";
 
-$TUI::Views::ListViewer::emptyText = "<empty>";
+$TUI::Views::ListViewer::emptyText = loc("<empty>");
 
-$TUI::Help::HelpWindow::helpWinTitle = 'Help';
-$TUI::Help::HelpFile::invalidContext = "\n No help available in this context.";
+$TUI::Help::HelpWindow::helpWinTitle = loc('Help');
+$TUI::Help::HelpFile::invalidContext = 
+  loc("\n No help available in this context.");
 
-$TUI::Editors::EditWindow::clipboardTitle = 'Clipboard';
-$TUI::Editors::EditWindow::untitled       = 'Untitled';
+$TUI::Editors::EditWindow::clipboardTitle = loc('Clipboard');
+$TUI::Editors::EditWindow::untitled       = loc('Untitled');
 
-$TUI::StdDlg::FileList::tooManyFiles = "Too many files.";
+$TUI::StdDlg::FileList::tooManyFiles = loc("Too many files.");
 
-$TUI::App::Program::exitText = "~Alt-X~ Exit";
+$TUI::App::Program::exitText = loc("~Alt-X~ Exit");
 
-$TUI::MsgBox::MsgBoxText::yesText         = "~Y~es";
-$TUI::MsgBox::MsgBoxText::noText          = "~N~o";
-$TUI::MsgBox::MsgBoxText::okText          = "O~K~";
-$TUI::MsgBox::MsgBoxText::cancelText      = "Cancel";
-$TUI::MsgBox::MsgBoxText::warningText     = "Warning";
-$TUI::MsgBox::MsgBoxText::errorText       = "Error";
-$TUI::MsgBox::MsgBoxText::informationText = "Information";
-$TUI::MsgBox::MsgBoxText::confirmText     = "Confirm";
+$TUI::MsgBox::MsgBoxText::yesText         = loc("~Y~es");
+$TUI::MsgBox::MsgBoxText::noText          = loc("~N~o");
+$TUI::MsgBox::MsgBoxText::okText          = loc("O~K~");
+$TUI::MsgBox::MsgBoxText::cancelText      = loc("Cancel");
+$TUI::MsgBox::MsgBoxText::warningText     = loc("Warning");
+$TUI::MsgBox::MsgBoxText::errorText       = loc("Error");
+$TUI::MsgBox::MsgBoxText::informationText = loc("Information");
+$TUI::MsgBox::MsgBoxText::confirmText     = loc("Confirm");
 
-$TUI::StdDlg::ChDirDialog::changeDirTitle = "Change Directory";
-$TUI::StdDlg::ChDirDialog::dirNameText    = "Directory ~n~ame";
-$TUI::StdDlg::ChDirDialog::dirTreeText    = "Directory ~t~ree";
-$TUI::StdDlg::ChDirDialog::okText         = "O~K~";
-$TUI::StdDlg::ChDirDialog::chdirText      = "~C~hdir";
-$TUI::StdDlg::ChDirDialog::revertText     = "~R~evert";
-$TUI::StdDlg::ChDirDialog::helpText       = "Help";
-$TUI::StdDlg::ChDirDialog::drivesText     = "Drives";
-$TUI::StdDlg::ChDirDialog::invalidText    = "Invalid directory";
+$TUI::StdDlg::ChDirDialog::changeDirTitle = loc("Change Directory");
+$TUI::StdDlg::ChDirDialog::dirNameText    = loc("Directory ~n~ame");
+$TUI::StdDlg::ChDirDialog::dirTreeText    = loc("Directory ~t~ree");
+$TUI::StdDlg::ChDirDialog::okText         = loc("O~K~");
+$TUI::StdDlg::ChDirDialog::chdirText      = loc("~C~hdir");
+$TUI::StdDlg::ChDirDialog::revertText     = loc("~R~evert");
+$TUI::StdDlg::ChDirDialog::helpText       = loc("Help");
+$TUI::StdDlg::ChDirDialog::drivesText     = loc("Drives");
+$TUI::StdDlg::ChDirDialog::invalidText    = loc("Invalid directory");
 
-$TUI::StdDlg::FileDialog::filesText        = "~F~iles";
-$TUI::StdDlg::FileDialog::openText         = "~O~pen";
-$TUI::StdDlg::FileDialog::okText           = "O~K~";
-$TUI::StdDlg::FileDialog::replaceText      = "~R~eplace";
-$TUI::StdDlg::FileDialog::clearText        = "~C~lear";
-$TUI::StdDlg::FileDialog::cancelText       = "Cancel";
-$TUI::StdDlg::FileDialog::helpText         = "~H~elp";
-$TUI::StdDlg::FileDialog::invalidDriveText = "Invalid drive or directory";
-$TUI::StdDlg::FileDialog::invalidFileText  = "Invalid file name.";
+$TUI::StdDlg::FileDialog::filesText        = loc("~F~iles");
+$TUI::StdDlg::FileDialog::openText         = loc("~O~pen");
+$TUI::StdDlg::FileDialog::okText           = loc("O~K~");
+$TUI::StdDlg::FileDialog::replaceText      = loc("~R~eplace");
+$TUI::StdDlg::FileDialog::clearText        = loc("~C~lear");
+$TUI::StdDlg::FileDialog::cancelText       = loc("Cancel");
+$TUI::StdDlg::FileDialog::helpText         = loc("~H~elp");
+$TUI::StdDlg::FileDialog::invalidDriveText = loc("Invalid drive or directory");
+$TUI::StdDlg::FileDialog::invalidFileText  = loc("Invalid file name.");
 
-$TUI::StdDlg::FileInfoPane::pmText = "p";
-$TUI::StdDlg::FileInfoPane::amText = "a";
-$TUI::StdDlg::FileInfoPane::months = [ '', qw(
+$TUI::StdDlg::FileInfoPane::pmText = loc("p");
+$TUI::StdDlg::FileInfoPane::amText = loc("a");
+$TUI::StdDlg::FileInfoPane::months = [ '', map { loc($_) } qw(
   Jan Feb Mar Apr May Jun
   Jul Aug Sep Oct Nov Dec
 )];
 
 $TUI::App::DeskTop::defaultBkgrnd = "\xB0";    # cp437: "░"
 
-$TUI::Drivers::SystemError::errorString = [
+$TUI::Drivers::SystemError::errorString = [ map { loc($_) } (
   "Disk in drive %c is write protected",
   "Unknown unit %c",
   "Disk is not ready in drive %c",
@@ -167,9 +176,14 @@ $TUI::Drivers::SystemError::errorString = [
   "Out of input",
   "Insufficient disk space on drive %c",
   "Insert diskette in drive %c",
-];
+)];
 
-$TUI::Drivers::SystemError::sRetryOrCancel = "~Enter~ Retry  ~Esc~ Cancel";
+$TUI::Drivers::SystemError::sRetryOrCancel = loc("~Enter~ Retry  ~Esc~ Cancel");
+
+# TOUTLINE.CPP
+$TUI::Outline::OutlineViewer::graphChars = 
+  "\x20\xB3\xC3\xC0\xC4\xC4+\xC4";
+  # cp437: " │├└──+─"
 
 1;
 

@@ -142,6 +142,7 @@ sub WriteMakefile1 { # void (%params)
     $params{PREREQ_PM}->{'Win32::API'}                      = 0.84;
     $params{PREREQ_PM}->{'Win32::Console'}                  = 0.10;
     $params{PREREQ_PM}->{'Win32::Console::PatchForRT33513'} = 0.008;
+    $params{PREREQ_PM}->{'Win32::Locale'}                   = 0.04;
     $params{PREREQ_PM}->{'Win32API::File'}                  = 0.1101;
   }
 

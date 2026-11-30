@@ -2,6 +2,8 @@ use strict;
 use warnings;
 
 use Test::More;
+use TUI::Common::Locale qw( loc_lang );
+BEGIN { loc_lang('en') }
 use TUI::Common::Text;
 
 our ( $radio_before_load, $months_before_load, $indicator_before_load );
