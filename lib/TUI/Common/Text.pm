@@ -26,6 +26,7 @@ $TUI::Menus::MenuBox::frameChars =
 
 $TUI::Views::Frame::initFrame =
   "\x06\x0A\x0C\x05\x00\x05\x03\x0A\x09\x16\x1A\x1C\x15\x00\x15\x13\x1A\x19";
+  # Indices into frameChars: "┌─┐│ │└─┘╔═╗║ ║╚═╝"
 
 $TUI::Views::Frame::frameChars =
   "   \xC0 \xB3\xDA\xC3 \xD9\xC4\xC1\xBF\xB4\xC2\xC5".

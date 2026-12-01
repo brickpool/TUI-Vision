@@ -671,12 +671,14 @@ my $ctrlBreakHandler = sub { ... };
 # Additional functions (not part of the original Borland interface).
 
 sub getColorCount {    # $count ($class)
+  assert ( @_ == 1 );
   assert ( $_[0] and !ref $_[0] );
   # Windows console supports 16 colors in the default color palette.
   return 16;
 }
 
 sub reloadScreenInfo {    # void ($class)
+  assert ( @_ == 1 );
   my ( $class ) = @_;
   assert ( $class and !ref $class );
   return unless ref $consoleHandle[cnOutput];
@@ -698,6 +700,7 @@ sub reloadScreenInfo {    # void ($class)
 }
 
 sub screenChanged {    # $bool ($class)
+  assert ( @_ == 1 );
   assert ( $_[0] and !ref $_[0] );
   my @size = do { 
     my ( $left, $top, $right, $bottom ) = $consoleHandle[cnOutput]->Window();
@@ -710,6 +713,24 @@ sub screenChanged {    # $bool ($class)
     return true;
   }
   return false;
+}
+
+sub flush {    # void ($class)
+  assert ( @_ == 1 );
+  assert ( $_[0] and !ref $_[0] );
+  return;
+}
+
+sub lock {    # void ($class)
+  assert ( @_ == 1 );
+  assert ( $_[0] and !ref $_[0] );
+  return;
+}
+
+sub unlock {    # void ($class)
+  assert ( @_ == 1 );
+  assert ( $_[0] and !ref $_[0] );
+  return;
 }
 
 1

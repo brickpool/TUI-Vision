@@ -32,8 +32,9 @@ use TUI::Objects::Rect;
 use TUI::Drivers::Const qw(
   :evXXXX
 );
-use TUI::Drivers::ScreenCell;
 use TUI::Drivers::Event;
+use TUI::Drivers::HardwareInfo;
+use TUI::Drivers::ScreenCell;
 use TUI::Views::Const qw(
   :phaseType
   :selectMode
@@ -708,10 +709,12 @@ sub drawSubViews {    # void ($p|undef, $bottom|undef)
   );
   my ( $self, $p, $bottom ) = $sig->( @_ );
   no warnings qw( uninitialized numeric );
+  THardwareInfo->lock();
   while ( $p != $bottom ) {
     $p->drawView();
     $p = $p->nextView();
   }
+  THardwareInfo->unlock();
   return;
 }
 
@@ -843,6 +846,7 @@ sub redraw {    # void ()
   );
   my ( $self ) = $sig->( @_ );
   $self->drawSubViews( $self->first(), undef );
+  THardwareInfo->flush();
   return;
 }
 

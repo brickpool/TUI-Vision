@@ -21,6 +21,8 @@ use TUI::Views::Const qw(
 );
 require TUI::Views::Frame;
 
+my @initFrame = map { ord } split //, $TUI::Views::Frame::initFrame;
+
 sub TUI::Views::Frame::frameLine {
   my ( $self, $frameBuf, $y, $n, $color ) = @_;
   assert ( @_ == 5 );
@@ -30,11 +32,9 @@ sub TUI::Views::Frame::frameLine {
   assert ( is_Int $n );
   assert ( is_PositiveOrZeroInt $color );
 
-  my @FrameMask = ( ord substr( $TUI::Views::Frame::initFrame, $n + 1, 1 ) )
-    x $self->{size}{x};
-  $FrameMask[0] = ord substr( $TUI::Views::Frame::initFrame, $n, 1 );
-  $FrameMask[$self->{size}{x} - 1] =
-    ord substr( $TUI::Views::Frame::initFrame, $n + 2, 1 );
+  my @FrameMask = ( $initFrame[$n + 1] ) x $self->{size}{x};
+  $FrameMask[0] = $initFrame[$n];
+  $FrameMask[$self->{size}{x} - 1] = $initFrame[$n + 2];
 
   my $v = $self->{owner}{last}{next};
   for ( ; $v != $self ; $v = $v->{next} ) {

@@ -177,6 +177,8 @@ use vars qw(
 
 my $screenMode  = 0;
 my $outputMode  = 0;
+my $dirtyFlag   = false;
+my $lockFlag    = 0;
 my $initialized = false;
 my $cursorSize  = 15;
 my @lastSize    = ( 0, 0 );
@@ -464,8 +466,10 @@ sub setCaretPosition {    # void ($class, $x, $y)
   assert ( looks_like_number $x );
   assert ( looks_like_number $y );
   assert ( $initialized );
+  $class->lock();
+  $dirtyFlag = true;
   tb_set_cursor( $x, $y );
-  tb_present();
+  $class->unlock();
   return;
 }
 
@@ -611,6 +615,9 @@ sub screenWrite {         # void ($class, $x, $y, $buf, $len)
   assert ( looks_like_number $len );
   assert ( $initialized );
 
+  $class->lock();
+  $dirtyFlag = true;
+
   for ( my $i = 0 ; $i < $len ; ++$i, ++$x ) {
     my $cell = $buf->[$i];
     my $character = $cell->[0];
@@ -637,7 +644,7 @@ sub screenWrite {         # void ($class, $x, $y, $buf, $len)
     tb_set_cell( $x, $y, $ch, @$attr );
   }
 
-  tb_present();
+  $class->unlock();
   return;
 }
 
@@ -943,6 +950,32 @@ sub screenChanged {    # $bool ($class)
     return true;
   }
   return false;
+}
+
+sub flush {    # void ($class)
+  assert ( @_ == 1 );
+  assert ( $_[0] and !ref $_[0] );
+  tb_present();
+  return;
+}
+
+sub lock {    # void ($class)
+  assert ( @_ == 1 );
+  assert ( $_[0] and !ref $_[0] );
+  assert ( $lockFlag >= 0 );
+  $lockFlag++;
+  return;
+}
+
+sub unlock {    # void ($class)
+  assert ( @_ == 1 );
+  assert ( $_[0] and !ref $_[0] );
+  assert ( $lockFlag > 0 );
+  if ( --$lockFlag == 0 && $dirtyFlag ) {
+    tb_present();
+    $dirtyFlag = false;
+  }
+  return;
 }
 
 # -------------------------------------------------------------------------

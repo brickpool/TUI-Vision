@@ -43,6 +43,7 @@ use TUI::Drivers::Const qw(
 use TUI::Drivers::AttrPair;
 use TUI::Drivers::ColorAttr;
 use TUI::Drivers::Event;
+use TUI::Drivers::HardwareInfo;
 use TUI::Drivers::ScreenCell;
 use TUI::Views::Const qw(
   maxViewWidth
@@ -574,8 +575,10 @@ sub drawView {    # void ()
   );
   my ( $self ) = $sig->( @_ );
   if ( $self->exposed() ) {
+    THardwareInfo->lock();
     $self->draw();
     $self->drawCursor();
+    THardwareInfo->unlock();
   }
   return;
 }
@@ -1446,7 +1449,9 @@ $writeView = sub {    # void ($x, $y, $count, $b)
   assert ( is_Int $y );
   assert ( is_Int $count );
   assert ( is_ArrayLike $b );
+  THardwareInfo->lock();
   TUI::Views::View::Write::L0( $self, $x, $y, $count, $b );
+  THardwareInfo->unlock();
   return;
 };
 

@@ -65,6 +65,9 @@ This module contains the public interface documentation for the
 C<THardwareInfo> symbol. Backend modules provide platform-specific
 implementation details.
 
+Screen updates should be bracketed by L</lock> and L</unlock> calls to
+combine multiple screen updates into a single operation, reducing flicker.
+
 C<THardwareInfo> must not be instantiated.
 
 =head2 Commonly Used Features
@@ -107,23 +110,65 @@ symbol and must not depend on platform-specific module names.
 
 =head1 METHODS
 
-=head2 getPlatform
+=head2 allocateScreenBuffer
 
-  my $os = THardwareInfo->getPlatform();
+  my @buffer = THardwareInfo->allocateScreenBuffer();
 
-Returns the platform name string.
-
-=head2 getTickCount
-
-  my $ticks = THardwareInfo->getTickCount();
-
-Returns the system tick count.
+Allocates a screen buffer suitable for bulk screen updates.
 
 =head2 clearPendingEvent
 
   THardwareInfo->clearPendingEvent();
 
 Clears any buffered input event.
+
+=head2 clearScreen
+
+  THardwareInfo->clearScreen($width, $height);
+
+Clears the screen using the specified dimensions.
+
+=head2 cursorOff
+
+  THardwareInfo->cursorOff();
+
+Hides the text cursor.
+
+=head2 cursorOn
+
+  THardwareInfo->cursorOn();
+
+Makes the text cursor visible.
+
+=head2 flush
+
+  THardwareInfo->flush();
+
+Forces a flush of the backend buffer to the screen.
+
+=head2 freeScreenBuffer
+
+  THardwareInfo->freeScreenBuffer(\@buffer);
+
+Releases a previously allocated screen buffer.
+
+=head2 getCaretSize
+
+  my $size = THardwareInfo->getCaretSize();
+
+Returns the current caret size encoding.
+
+=head2 getButtonCount
+
+  my $count = THardwareInfo->getButtonCount();
+
+Returns the number of mouse buttons detected.
+
+=head2 getColorCount
+
+  my $count = THardwareInfo->getColorCount();
+
+Returns the number of colors supported by the current terminal.
 
 =head2 getKeyEvent
 
@@ -137,11 +182,11 @@ Retrieves the next keyboard event and stores it in the supplied event structure.
 
 Retrieves the next mouse event and stores it in the supplied event structure.
 
-=head2 getButtonCount
+=head2 getPlatform
 
-  my $count = THardwareInfo->getButtonCount();
+  my $os = THardwareInfo->getPlatform();
 
-Returns the number of mouse buttons detected.
+Returns the platform name string.
 
 =head2 getScreenCols
 
@@ -149,77 +194,23 @@ Returns the number of mouse buttons detected.
 
 Returns the number of screen columns.
 
-=head2 getScreenRows
-
-  my $rows = THardwareInfo->getScreenRows();
-
-Returns the number of screen rows.
-
 =head2 getScreenMode
 
   my $mode = THardwareInfo->getScreenMode();
 
 Returns the current screen mode.
 
-=head2 setScreenMode
+=head2 getScreenRows
 
-  THardwareInfo->setScreenMode($mode);
+  my $rows = THardwareInfo->getScreenRows();
 
-Sets the screen mode.
+Returns the number of screen rows.
 
-=head2 clearScreen
+=head2 getTickCount
 
-  THardwareInfo->clearScreen($width, $height);
+  my $ticks = THardwareInfo->getTickCount();
 
-Clears the screen using the specified dimensions.
-
-=head2 allocateScreenBuffer
-
-  my @buffer = THardwareInfo->allocateScreenBuffer();
-
-Allocates a screen buffer suitable for bulk screen updates.
-
-=head2 freeScreenBuffer
-
-  THardwareInfo->freeScreenBuffer(\@buffer);
-
-Releases a previously allocated screen buffer.
-
-=head2 screenWrite
-
-  THardwareInfo->screenWrite($x, $y, $buffer, $len);
-
-Writes raw character data to the screen.
-
-=head2 cursorOn
-
-  THardwareInfo->cursorOn();
-
-Makes the text cursor visible.
-
-=head2 cursorOff
-
-  THardwareInfo->cursorOff();
-
-Hides the text cursor.
-
-=head2 getCaretSize
-
-  my $size = THardwareInfo->getCaretSize();
-
-Returns the current caret size encoding.
-
-=head2 setCaretSize
-
-  THardwareInfo->setCaretSize($size);
-
-Sets the caret size encoding.
-
-=head2 setCaretPosition
-
-  THardwareInfo->setCaretPosition($x, $y);
-
-Sets the caret position.
+Returns the system tick count.
 
 =head2 isCaretVisible
 
@@ -227,23 +218,11 @@ Sets the caret position.
 
 Returns true if the caret is visible.
 
-=head2 setCtrlBrkHandler
+=head2 lock
 
-  my $ok = THardwareInfo->setCtrlBrkHandler($install);
+  THardwareInfo->lock();
 
-Installs or removes the Ctrl-Break handler.
-
-=head2 setCritErrorHandler
-
-  my $ok = THardwareInfo->setCritErrorHandler($install);
-
-Installs or removes the critical error handler.
-
-=head2 getColorCount
-
-  my $count = THardwareInfo->getColorCount();
-
-Returns the number of colors supported by the current terminal.
+Locks the view draw to suppress screen updates during batch operations.
 
 =head2 reloadScreenInfo
 
@@ -257,6 +236,48 @@ This is typically called when the screen has been resized.
   my $bool = THardwareInfo->screenChanged();
 
 Returns true if the screen has changed since the last call to this method.
+
+=head2 screenWrite
+
+  THardwareInfo->screenWrite($x, $y, $buffer, $len);
+
+Writes raw character data to the screen.
+
+=head2 setCaretPosition
+
+  THardwareInfo->setCaretPosition($x, $y);
+
+Sets the caret position.
+
+=head2 setCaretSize
+
+  THardwareInfo->setCaretSize($size);
+
+Sets the caret size encoding.
+
+=head2 setCtrlBrkHandler
+
+  my $ok = THardwareInfo->setCtrlBrkHandler($install);
+
+Installs or removes the Ctrl-Break handler.
+
+=head2 setCritErrorHandler
+
+  my $ok = THardwareInfo->setCritErrorHandler($install);
+
+Installs or removes the critical error handler.
+
+=head2 setScreenMode
+
+  THardwareInfo->setScreenMode($mode);
+
+Sets the screen mode.
+
+=head2 unlock
+
+  THardwareInfo->unlock();
+
+Unlocks the view draw and flushes buffered screen updates.
 
 =head1 SEE ALSO
 
