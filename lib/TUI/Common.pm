@@ -12,13 +12,18 @@ our $AUTHORITY = 'cpan:BRICKPOOL';
 use Import::Into;
 
 use TUI::Common::Const;
-use TUI::Common::Locale;
+require TUI::Common::Locale;
 use TUI::Common::Text;
 
 sub import {
   my $target = caller;
   TUI::Common::Const->import::into( $target, qw( :all ) );
-  TUI::Common::Locale->import::into( $target, qw( :all ) );
+  TUI::Common::Locale->import::into(
+    $target,
+    Decode   => 0,
+    Encoding => 'cp437',
+    Style    => 'gettext',
+  );
 }
 
 sub unimport {

@@ -23,7 +23,11 @@ use TUI::toolkit::Types qw(
   :types
 );
 
-use TUI::Common::Locale;
+use TUI::Common::Locale (
+  Decode   => 0,
+  Encoding => 'cp437',
+  Style    => 'gettext',
+);
 use TUI::Drivers::Const qw( evBroadcast );
 use TUI::Gadgets::Report;
 use TUI::Gadgets::Table;

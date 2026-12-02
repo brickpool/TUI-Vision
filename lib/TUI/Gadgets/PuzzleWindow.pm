@@ -24,7 +24,11 @@ use TUI::toolkit::Types qw(
   :types
 );
 
-use TUI::Common::Locale;
+use TUI::Common::Locale (
+  Decode   => 0,
+  Encoding => 'cp437',
+  Style    => 'gettext',
+);
 use TUI::Gadgets::PuzzleView;
 use TUI::Objects::Rect;
 use TUI::Views::Const qw(

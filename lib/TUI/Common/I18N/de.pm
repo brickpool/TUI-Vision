@@ -90,6 +90,9 @@ our %Lexicon = (
 
   'Calculator' => 'Taschenrechner',
 
+  'Event Viewer'           => 'Ereignisanzeige',
+  'Event Viewer (Stopped)' => 'Ereignisanzeige (gestoppt)',
+
   'Su'       => 'So',
   'Tu'       => 'Di',
   'We'       => 'Mi',
@@ -111,8 +114,8 @@ our %Lexicon = (
 
   'Move' => 'Zug',
 
-  "  Char: [_1] Decimal: [_2] Hex [_3]     " =>
-  " Zeichen: [_1] Dezimal: [_2] Hex [_3]   ",
+  '  Char: %1 Decimal: %2 Hex %3     ' =>
+  ' Zeichen: %1 Dezimal: %2 Hex %3   ',
   
 );
 

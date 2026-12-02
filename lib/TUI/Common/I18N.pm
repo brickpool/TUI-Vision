@@ -20,7 +20,7 @@ TUI::Common::I18N - base class for TUI localization handles
 
 =head1 SYNOPSIS
 
-  use TUI::Common::Locale qw(loc);
+  use TUI::Common::Locale;
 
   my $label = loc('Colors');
 

@@ -24,8 +24,12 @@ use TUI::toolkit::Types qw(
   :types
 );
 
-use TUI::Common::Locale;
-  use TUI::Dialogs::Button;
+use TUI::Common::Locale (
+  Decode   => 0,
+  Encoding => 'cp437',
+  Style    => 'gettext',
+);
+use TUI::Dialogs::Button;
 use TUI::Dialogs::Const qw(
   bfBroadcast
   bfNormal

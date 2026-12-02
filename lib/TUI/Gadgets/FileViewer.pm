@@ -28,7 +28,11 @@ use TUI::toolkit::Types qw(
 );
 
 use TUI::Common::Const qw( EOS );
-use TUI::Common::Locale;
+use TUI::Common::Locale (
+  Decode   => 0,
+  Encoding => 'cp437',
+  Style    => 'gettext',
+);
 use TUI::Gadgets::Const qw( maxLineLength );
 use TUI::Gadgets::LineCollection;
 use TUI::Memory qw( lowMemory );

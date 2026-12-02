@@ -22,7 +22,11 @@ use TUI::toolkit::Types qw(
   :types
 );
 
-use TUI::Common::Locale;
+use TUI::Common::Locale (
+  Decode   => 0,
+  Encoding => 'cp437',
+  Style    => 'gettext',
+);
 use TUI::Dialogs::Const qw(
   bfDefault
   bfNormal
