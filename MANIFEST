@@ -125,6 +125,7 @@ lib/TUI/Manual/09StreamsAndPersistence.pod
 lib/TUI/Manual/10AdvancedTopics.pod
 lib/TUI/Manual/Reference/Color.pod
 lib/TUI/Manual/Reference/Constants.pod
+lib/TUI/Manual/Reference/Forms.pod
 lib/TUI/Manual/Reference/Globals.pod
 lib/TUI/Manual/Reference/Overview.pod
 lib/TUI/Manual/Reference/Porting.pod

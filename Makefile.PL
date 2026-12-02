@@ -37,6 +37,7 @@ WriteMakefile1(
     'Locale::PO'            => 0.27,
     'Locale::Maketext'      => 0,
     'Module::Loaded'        => 0,
+    'Parser::MGC'           => 0.16,
     'Params::Check'         => 0,
     'Scalar::Util'          => 0,
     'Storable'              => 2.14,
