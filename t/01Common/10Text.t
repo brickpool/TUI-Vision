@@ -2,9 +2,20 @@ use strict;
 use warnings;
 
 use Test::More;
-use TUI::Common::Locale qw( loc_lang );
-BEGIN { loc_lang('en') }
-use TUI::Common::Text;
+
+use File::Spec;
+
+use TUI::Common::Locale (
+  Class    => 'TUI::Vision',
+  Path     => File::Spec->catdir( 'locale', 'TUI', 'Vision' ),
+  Style    => 'gettext',
+  Encoding => 'cp437',
+);
+
+BEGIN { 
+  loc_lang('en');
+  use_ok 'TUI::Common::Text';
+}
 
 our ( $radio_before_load, $months_before_load, $indicator_before_load );
 our $title_after_load;
@@ -23,6 +34,9 @@ subtest 'text globals are initialized before their modules load' => sub {
     [ '', qw( Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec ) ],
     'month names are available' );
   is( $indicator_before_load, "\xCD", 'indicator character is in CP437' );
+  loc_lang('de');
+  is( $TUI::ColorSel::ColorDialog::colors, 'Colors',
+    'changing the language does not reinitialize text globals' );
 };
 
 subtest 'loading an owning module preserves a customized value' => sub {

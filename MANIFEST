@@ -1,5 +1,6 @@
 bin/overview.pl
 Changes
+examples/auto/de.po
 examples/color1.pl
 examples/demohelp.txt
 examples/hello.pl
@@ -30,6 +31,7 @@ lib/TUI/ColorSel/Const.pm
 lib/TUI/ColorSel/MonoSelector.pm
 lib/TUI/Common.pm
 lib/TUI/Common/Const.pm
+lib/TUI/Common/Locale.pm
 lib/TUI/Common/Text.pm
 lib/TUI/Dialogs.pm
 lib/TUI/Dialogs/Button.pm
@@ -218,13 +220,18 @@ lib/TUI/Views/Window.pm
 lib/TUI/Views/WindowInit.pm
 lib/TUI/Vision.pm
 LICENSE
+locale/TUI/Vision/de.po
 Makefile.PL
 MANIFEST
 README.pod
 t/00-begin.t
 t/01Common/01load.t
 t/01Common/02Const.t
-t/01Common/03Text.t
+t/01Common/04Locale.t
+t/01Common/05LocaleLexicon.t
+t/01Common/06LocalePO.t
+t/01Common/07LocaleDefault.t
+t/01Common/10Text.t
 t/01Common/99Common.t
 t/02toolkit/01load.t
 t/02toolkit/02assert.t

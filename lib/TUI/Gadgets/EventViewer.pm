@@ -18,6 +18,7 @@ our @EXPORT = qw(
 require bytes;
 use Carp ();
 use Encode qw( decode );
+use File::Spec ();
 use Symbol ();
 use Storable;
 use TUI::toolkit;
@@ -27,9 +28,10 @@ use TUI::toolkit::Types qw(
 );
 
 use TUI::Common::Locale (
-  Decode   => 0,
-  Encoding => 'cp437',
+  Class    => 'TUI::Vision',
   Style    => 'gettext',
+  Path     => File::Spec->catdir( 'locale', 'TUI', 'Vision' ),
+  Encoding => 'cp437',
 );
 use TUI::Drivers::Const qw(
   kbCtrlShift

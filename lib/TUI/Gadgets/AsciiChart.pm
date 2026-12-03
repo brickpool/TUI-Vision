@@ -16,6 +16,7 @@ our @EXPORT = qw(
 );
 
 use Carp ();
+use File::Spec ();
 use Storable;
 use TUI::toolkit;
 use TUI::toolkit::Types qw(
@@ -24,9 +25,10 @@ use TUI::toolkit::Types qw(
 );
 
 use TUI::Common::Locale (
-  Decode   => 0,
-  Encoding => 'cp437',
+  Class    => 'TUI::Vision',
   Style    => 'gettext',
+  Path     => File::Spec->catdir( 'locale', 'TUI', 'Vision' ),
+  Encoding => 'cp437',
 );
 use TUI::Drivers::Const qw( evBroadcast );
 use TUI::Gadgets::Report;
