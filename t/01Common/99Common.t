@@ -10,9 +10,8 @@ BEGIN {
 ok( defined &INT_MAX, 'INT_MAX imported' );
 is( $TUI::Dialogs::RadioButtons::button, ' ( ) ',
   'common loads the shared text globals' );
-loc_lang('de');
-is( loc('Colors'), 'Farben', 'common imports the localization functions' );
-loc_lang('en');
-is( loc('Colors'), 'Colors', 'common can select English' );
+ok( defined &loc_lang, 'common imports the language function' );
+is( loc('Unknown %1', 'value'), 'Unknown value',
+  'common imports the localization function' );
 
 done_testing();

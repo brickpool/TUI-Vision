@@ -1,0 +1,268 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TVDemo\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. initStatusLine
+msgid "~F1~ Help"
+msgstr "~F1~ Hilfe"
+
+msgid "~Alt-X~ Exit"
+msgstr "~Alt-X~ Beenden"
+
+#. retrieveDesktop
+msgid "Could not find desktop file"
+msgstr "Konnte die Desktop-Datei nicht finden"
+
+msgid "Could not open desktop file"
+msgstr "Konnte die Desktop-Datei nicht öffnen"
+
+msgid "Error reading desktop file"
+msgstr "Fehler beim Lesen der Desktop-Datei"
+
+#. saveDesktop
+msgid "Could not create %1."
+msgstr "Konnte %1 nicht erstellen"
+
+#. shell
+msgid "Type EXIT to return...\n"
+msgstr "Geben Sie EXIT ein, um zurückzukehren...\n"
+
+#. aboutDlgBox
+msgid "About"
+msgstr "Über"
+
+#. colors
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Color"
+msgstr "Farbe"
+
+msgid "Menus"
+msgstr "Menüs"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+msgid "Shortcut"
+msgstr "Tastenkürzel"
+
+msgid "Selected"
+msgstr "Ausgewählt"
+
+msgid "Selected disabled"
+msgstr "Ausgewählt deaktiviert"
+
+msgid "Shortcut selected"
+msgstr "Tastenkürzel ausgewählt"
+
+msgid "Dialogs/Calc"
+msgstr "Dialoge/Rechner"
+
+msgid "Frame/background"
+msgstr "Rahmen/Hintergrund"
+
+msgid "Frame icons"
+msgstr "Rahmensymbole"
+
+msgid "Scroll bar page"
+msgstr "Scrollleisten-Seite"
+
+msgid "Scroll bar icons"
+msgstr "Scrollleisten-Symbole"
+
+msgid "Static text"
+msgstr "Statischer Text"
+
+msgid "Label normal"
+msgstr "Beschriftung normal"
+
+msgid "Label selected"
+msgstr "Beschriftung ausgewählt"
+
+msgid "Label shortcut"
+msgstr "Beschriftung Tastenkürzel"
+
+msgid "Button normal"
+msgstr "Schaltfläche normal"
+
+msgid "Button default"
+msgstr "Schaltfläche Standard"
+
+msgid "Button selected"
+msgstr "Schaltfläche ausgewählt"
+
+msgid "Button disabled"
+msgstr "Schaltfläche deaktiviert"
+
+msgid "Button shortcut"
+msgstr "Schaltfläche Tastenkürzel"
+
+msgid "Button shadow"
+msgstr "Schaltfläche Schatten"
+
+msgid "Cluster normal"
+msgstr "Cluster normal"
+
+msgid "Cluster selected"
+msgstr "Cluster ausgewählt"
+
+msgid "Cluster shortcut"
+msgstr "Cluster Tastenkürzel"
+
+msgid "Input normal"
+msgstr "Eingabe normal"
+
+msgid "Input selected"
+msgstr "Eingabe ausgewählt"
+
+msgid "Input arrow"
+msgstr "Eingabepfeil"
+
+msgid "History button"
+msgstr "Verlauf Schaltfläche"
+
+msgid "History sides"
+msgstr "Verlauf Seiten"
+
+msgid "History bar page"
+msgstr "Verlauf Leiste Seite"
+
+msgid "History bar icons"
+msgstr "Verlauf Leiste Symbole"
+
+msgid "List normal"
+msgstr "Liste normal"
+
+msgid "List focused"
+msgstr "Liste fokussiert"
+
+msgid "List selected"
+msgstr "Liste ausgewählt"
+
+msgid "List divider"
+msgstr "Liste Trenner"
+
+msgid "Information pane"
+msgstr "Informationsbereich"
+
+msgid "Viewer"
+msgstr "Betrachter"
+
+msgid "Frame passive"
+msgstr "Rahmen passiv"
+
+msgid "Frame active"
+msgstr "Rahmen aktiv"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Puzzle"
+msgstr "Puzzle"
+
+msgid "Normal text"
+msgstr "Normaler Text"
+
+msgid "Highlighted text"
+msgstr "Hervorgehobener Text"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "Current day"
+msgstr "Aktueller Tag"
+
+msgid "Ascii table"
+msgstr "Ascii-Tabelle"
+
+#. openFile
+msgid "Open a File"
+msgstr "Datei öffnen"
+
+msgid "~N~ame"
+msgstr "~N~ame"
+
+#. outOfMemory
+msgid "Not enough memory available to complete operation."
+msgstr "Nicht genügend Speicher verfügbar, um den Vorgang abzuschließen."
+
+#. initMenuBar
+msgid "~V~ideo mode"
+msgstr "~V~ideo-Modus"
+
+msgid "~A~bout..."
+msgstr "Ü~b~er..."
+
+msgid "~P~uzzle"
+msgstr "~P~uzzle"
+
+msgid "Ca~l~endar"
+msgstr "~K~alender"
+
+msgid "Ascii ~T~able"
+msgstr "~A~scii-Tabelle"
+
+msgid "~C~alculator"
+msgstr "~R~echner"
+
+msgid "~E~vent Viewer"
+msgstr "~E~reignisanzeige"
+
+msgid "~F~ile"
+msgstr "~D~atei"
+
+msgid "~O~pen..."
+msgstr "Ö~f~fnen..."
+
+msgid "~C~hange Dir..."
+msgstr "Verz. ~w~echseln..."
+
+msgid "~D~OS Shell"
+msgstr "~D~OS-Shell"
+
+msgid "E~x~it"
+msgstr "~B~eenden"
+
+msgid "~W~indows"
+msgstr "~F~enster"
+
+msgid "~R~esize/move"
+msgstr "~G~röße ändern/verschieben"
+
+msgid "~Z~oom"
+msgstr "~Z~oomen"
+
+msgid "~N~ext"
+msgstr "~N~ächster"
+
+msgid "~C~lose"
+msgstr "~S~chließen"
+
+msgid "~T~ile"
+msgstr "~K~acheln"
+
+msgid "C~a~scade"
+msgstr "Ü~b~ereinander"
+
+msgid "~O~ptions"
+msgstr "~O~ptionen"
+
+msgid "~M~ouse..."
+msgstr "~M~aus..."
+
+msgid "~C~olors..."
+msgstr "~F~arben..."
+
+msgid "~S~ave desktop"
+msgstr "Desktop ~s~peichern"
+
+msgid "~R~etrieve desktop"
+msgstr "Desktop ~w~iederherst."

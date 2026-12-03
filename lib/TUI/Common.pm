@@ -9,6 +9,7 @@ our $VERSION = '2.000003';
 $VERSION =~ tr/_//d;
 our $AUTHORITY = 'cpan:BRICKPOOL';
 
+use FindBin;
 use Import::Into;
 
 use TUI::Common::Const;
@@ -18,12 +19,11 @@ use TUI::Common::Text;
 sub import {
   my $target = caller;
   TUI::Common::Const->import::into( $target, qw( :all ) );
-  TUI::Common::Locale->import::into(
-    $target,
-    Decode   => 0,
-    Encoding => 'cp437',
+  TUI::Common::Locale->import::into( $target, (
+    Path     => "$FindBin::Bin/auto",
     Style    => 'gettext',
-  );
+    Encoding => 'cp437',
+  ));
 }
 
 sub unimport {
