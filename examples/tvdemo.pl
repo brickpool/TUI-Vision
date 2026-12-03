@@ -20,14 +20,6 @@ use Storable qw( store_fd retrieve_fd );
 
 use TUI::toolkit;
 use TUI::Vision;
-use TUI::Common::Locale (
-  Class    => 'TVDemo',
-  Style    => 'gettext',
-  Subclass => 'L10N',
-  Path     => "$FindBin::Bin/locale",
-  Decode   => 0,
-  Encoding => 'cp437',
-);
 
 sub ::new_TVDemo { __PACKAGE__->new( argc => shift, argv => shift ) }
 

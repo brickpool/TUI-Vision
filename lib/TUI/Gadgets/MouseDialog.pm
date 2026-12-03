@@ -16,6 +16,7 @@ our @EXPORT = qw(
 );
 
 use Carp ();
+use File::Spec ();
 use TUI::toolkit;
 use TUI::toolkit::Types qw(
   is_Object
@@ -23,9 +24,10 @@ use TUI::toolkit::Types qw(
 );
 
 use TUI::Common::Locale (
-  Decode   => 0,
-  Encoding => 'cp437',
+  Class    => 'TUI::Vision',
   Style    => 'gettext',
+  Path     => File::Spec->catdir( 'locale', 'TUI', 'Vision' ),
+  Encoding => 'cp437',
 );
 use TUI::Dialogs::Const qw(
   bfDefault

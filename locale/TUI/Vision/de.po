@@ -1,0 +1,219 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TUI::Vision 2.000003\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. ColorSel
+msgid "Highlight"
+msgstr "Hervorgehoben"
+
+msgid "Underline"
+msgstr "Unterstrichen"
+
+msgid "Inverse"
+msgstr "Invertiert"
+
+msgid "Colors"
+msgstr "Farben"
+
+msgid "~G~roup"
+msgstr "~G~ruppe"
+
+msgid "~I~tem"
+msgstr "~E~intrag"
+
+msgid "~F~oreground"
+msgstr "~V~ordergr."
+
+msgid "~B~ackground"
+msgstr "~H~intergr."
+
+msgid "Color"
+msgstr "Farbe"
+
+msgid "Cancel"
+msgstr "Abbruch"
+
+#. Validate
+msgid "Error in picture format.\n %s"
+msgstr "Fehler im Paradox-Format.\n %s"
+
+msgid "Invalid character in input"
+msgstr "Ungültiges Zeichen in der Eingabe"
+
+msgid "Value not in the range %d to %d"
+msgstr "Wert nicht im Bereich von %d bis %d"
+
+msgid "Input is not in list of valid strings"
+msgstr "Eingabe ist nicht in der Liste der gültigen Zeichenketten"
+
+#. Views
+msgid "<empty>"
+msgstr "<leer>"
+
+#. Help
+msgid "Help"
+msgstr "Hilfe"
+
+msgid "\n No help available in this context."
+msgstr "\n Keine Hilfe in diesem Kontext verfügbar."
+
+#. Editors
+msgid "Clipboard"
+msgstr "Zwischenablage"
+
+msgid "Untitled"
+msgstr "Unbenannt"
+
+#. StdDlg
+msgid "Too many files."
+msgstr "Zu viele Dateien."
+
+#. App
+msgid "~Alt-X~ Exit"
+msgstr "~Alt-X~ Beenden"
+
+#. MsgBox
+msgid "~Y~es"
+msgstr "~J~a"
+
+msgid "~N~o"
+msgstr "~N~ein"
+
+msgid "Warning"
+msgstr "Warnung"
+
+msgid "Error"
+msgstr "Fehler"
+
+msgid "Confirm"
+msgstr "Bestätigung"
+
+#. StdDlg
+msgid "Change Directory"
+msgstr "Verzeichnis wechseln"
+
+msgid "Directory ~n~ame"
+msgstr "Verz. ~n~ame"
+
+msgid "Directory ~t~ree"
+msgstr "Verz. ~b~aum"
+
+msgid "~C~hdir"
+msgstr "Än~d~ern"
+
+msgid "~R~evert"
+msgstr "~Z~urück"
+
+msgid "Drives"
+msgstr "Laufwerke"
+
+msgid "Invalid directory"
+msgstr "Ungültiges Verzeichnis"
+
+msgid "~F~iles"
+msgstr "~D~ateien"
+
+msgid "~O~pen"
+msgstr "Ö~f~fnen"
+
+msgid "~R~eplace"
+msgstr "~E~rsetzen"
+
+msgid "~C~lear"
+msgstr "~L~öschen"
+
+msgid "Invalid drive or directory"
+msgstr "Ungültiges Laufwerk oder Verzeichnis"
+
+msgid "Invalid file name."
+msgstr "Ungültiger Dateiname."
+
+msgid "p"
+msgstr ""
+
+msgid "a"
+msgstr ""
+
+msgid "May"
+msgstr "Mai"
+
+msgid "Oct"
+msgstr "Okt"
+
+msgid "Dec"
+msgstr "Dez"
+
+#. Drivers
+msgid "~Enter~ Retry  ~Esc~ Cancel"
+msgstr "~Enter~ Wiederholen  ~Esc~ Abbrechen"
+
+#. Gadgets
+msgid "ASCII Chart"
+msgstr "ASCII-Tabelle"
+
+msgid "Calculator"
+msgstr "Taschenrechner"
+
+msgid "Event Viewer"
+msgstr "Ereignisanzeige"
+
+msgid "Event Viewer (Stopped)"
+msgstr "Ereignisanzeige (gestoppt)"
+
+msgid "Su"
+msgstr "So"
+
+msgid "Tu"
+msgstr "Di"
+
+msgid "We"
+msgstr "Mi"
+
+msgid "Th"
+msgstr "Do"
+
+msgid "January"
+msgstr "Januar"
+
+msgid "February"
+msgstr "Februar"
+
+msgid "March"
+msgstr "März"
+
+msgid "June"
+msgstr "Juni"
+
+msgid "July"
+msgstr "Juli"
+
+msgid "October"
+msgstr "Oktober"
+
+msgid "December"
+msgstr "Dezember"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "Mouse options"
+msgstr "Mausoptionen"
+
+msgid "~M~ouse double click"
+msgstr "~M~aus Doppelklick"
+
+msgid "Fast       Medium      Slow"
+msgstr "Schnell    Mittel   Langsam"
+
+msgid "~R~everse mouse buttons"
+msgstr "Maustasten ~u~mkehren"
+
+msgid "Move"
+msgstr "Zug"
+
+msgid "  Char: %1 Decimal: %2 Hex %3     "
+msgstr " Zeichen: %1 Dezimal: %2 Hex %3   "
