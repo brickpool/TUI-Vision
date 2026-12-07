@@ -160,18 +160,6 @@ our $pendingEvent = 0;
 our $lastButtons = 0;
 
 # -------------------------------------------------------------------------
-# Import global variables
-# -------------------------------------------------------------------------
-
-use vars qw(
-  $ctrlBreakHit
-);
-{
-  no warnings 'once';
-  *ctrlBreakHit = \$TUI::Drivers::SystemError::ctrlBreakHit;
-}
-
-# -------------------------------------------------------------------------
 # Local variables
 # -------------------------------------------------------------------------
 
@@ -834,7 +822,8 @@ sub getKeyEvent {    # $bool ($class, $event)
   $event->{keyDown}{controlKeyState} = $shiftState;
 
   # Set the Ctrl-Break flag if Ctrl-C was pressed
-  $ctrlBreakHit ||= $event->{keyDown}{keyCode} == kbCtrlC;
+  $TUI::Drivers::SystemError::ctrlBreakHit ||= 
+    $event->{keyDown}{keyCode} == kbCtrlC;
 
   $pendingEvent = 0;
   return true;
