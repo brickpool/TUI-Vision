@@ -4,7 +4,6 @@ use warnings;
 use Test::More;
 use Test::Exception;
 
-use File::Temp qw( tempdir );
 use Storable qw( freeze thaw );
 
 BEGIN {
@@ -16,13 +15,6 @@ BEGIN {
   use_ok 'TUI::Objects::StringList';
   use_ok 'TUI::Objects::StrListMaker';
 }
-
-my $includePath = tempdir( CLEANUP => 1 );
-local $TUI::Objects::StrListMaker::includePath = $includePath;
-local $TUI::Objects::StrListMaker::resourceClass =
-  'TUI::Objects::TestStorableStringList::L10N';
-local $TUI::Objects::StrListMaker::languageTag = 'de';
-my $tag = $TUI::Objects::StrListMaker::languageTag;
 
 {
   package ThawProbe;
@@ -86,7 +78,6 @@ subtest 'TStringCollection Storable roundtrip' => sub {
 };
 
 subtest 'TStrListMaker freezes as a TStringList' => sub {
-  local $TUI::Objects::StrListMaker::languageTag = 'en';
   my $maker = new_TStrListMaker( 128, 16 );
   $maker->put( 1, 'Pass, Do not Go!' );
   $maker->put( 2, 'Collect $500!' );
