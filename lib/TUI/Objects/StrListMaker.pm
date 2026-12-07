@@ -15,13 +15,6 @@ our @EXPORT = qw(
   new_TStrListMaker
 );
 
-use Carp ();
-use FindBin;
-use File::Path ();
-use File::Spec;
-use I18N::LangTags ();
-use I18N::LangTags::Detect;
-use Locale::PO ();
 use Storable qw(
   freeze
   thaw
@@ -49,16 +42,10 @@ sub new_TStrListMaker { __PACKAGE__->from(@_) }
 extends TObject;
 with: *DOES = TStreamable->can('DOES');
 
-# declare global variable
-our $includePath   = "$FindBin::Bin/local";
-our $resourceClass = "MyApp::L10N";
-our $languageTag   = I18N::LangTags::Detect::detect() || 'en';
-
 # private attributes
 has strSize   => ( is => 'bare', default => sub { die 'required' } );
+has strings   => ( is => 'bare', default => sub { {} } );
 has indexSize => ( is => 'bare', default => sub { die 'required' } );
-
-has lexicon => ( is => 'bare', default => sub { {} } );
 
 sub BUILDARGS {    # \%args ($strSize, $indexSize)
   state $sig = signature(
@@ -88,52 +75,8 @@ sub put {    # void ($key, $string)
     pos    => [PositiveOrZeroInt, Str],
   );
   my ( $self, $key, $string ) = $sig->( @_ );
-  $self->{lexicon}{$key} = $string
-    unless exists $self->{lexicon}{$key};
-  return;
-}
-
-sub store {    # void ($tag)
-  state $sig = signature(
-    method => Object,
-    pos    => [Str],
-  );
-  my ( $self, $tag ) = $sig->( @_ );
-
-  I18N::LangTags::is_language_tag( $tag )
-    or Carp::croak( "Invalid language tag '$tag'" );
-
-  my $errors;
-  File::Path::make_path( $includePath, { error => \$errors } );
-  if ( $errors && @$errors ) {
-    Carp::croak(
-      "Could not create string-list resource directory '$includePath'"
-    );
-  }
-
-  my @entries = (
-    Locale::PO->new(
-      -msgid  => '',
-      -msgstr =>
-          "Language: $tag\n"
-        . "MIME-Version: 1.0\n"
-        . "Content-Type: text/plain; charset=UTF-8\n"
-        . "Content-Transfer-Encoding: 8bit\n",
-    ),
-  );
-
-  for my $key ( sort { $a <=> $b } keys %{ $self->{lexicon} } ) {
-    push @entries, Locale::PO->new(
-      -msgid  => "$key",
-      -msgstr => $self->{lexicon}{$key},
-    );
-  }
-
-  my $path = File::Spec->catfile( $includePath, "$tag.po" );
-
-  Locale::PO->save_file_fromarray( $path, \@entries, 'UTF-8' ) 
-    or Carp::croak( "Could not write string-list resource '$path'" );
-
+  $self->{strings}{$key} = $string
+    unless exists $self->{strings}{$key};
   return;
 }
 
@@ -144,8 +87,7 @@ sub write :method {    # void ($os)
   );
   my ( $self, $os ) = $sig->( @_ );
   assert ( Storable::is_storing );
-  $self->store( $languageTag );
-  $os->put( $languageTag );
+  $os->put( $self->{strings} );
   return;
 }
 
@@ -216,27 +158,9 @@ TUI::Objects::StrListMaker - collect strings for a keyed string list
 C<TStrListMaker> collects strings indexed by nonnegative integer keys for use
 in a string list. Use L</put> to add strings.
 
-The collected strings can either be written directly as a UTF-8 PO language
-resource with L</store>, or serialized for later use as a
+The collected strings can be serialized for later use as a
 L<TStringList|TUI::Objects::StringList>. Restoring a serialized
 C<TStrListMaker> produces a C<TStringList>, not another C<TStrListMaker>.
-
-=head1 VARIABLES
-
-=head2 $includePath
-
-The base directory for string resources. Defaults to the C<local> directory
-beneath the running script's directory.
-
-=head2 $languageTag
-
-The initial language tag for a new maker. Defaults to the detected language
-tag, or C<'en'> if none is detected. Set this before creating the maker.
-
-=head2 $resourceClass
-
-The base class name for L<Local::Maketext> used when loading string resources. 
-Defaults to C<MyApp::L10N>.
 
 =head1 CONSTRUCTOR
 
@@ -265,14 +189,6 @@ size followed by index size.
 
 Associates C<$string> with the nonnegative integer C<$key>. If the key is
 already present, the original string remains unchanged.
-
-=head2 store
-
-  $maker->store($tag);
-
-Writes the collected strings as a UTF-8 L<Locale::PO> language resource for
-C<$tag> beneath L</$includePath>. This can be used to create or update PO 
-resources independently of serialization. A write failure raises an exception.
 
 =head1 SEE ALSO
 
