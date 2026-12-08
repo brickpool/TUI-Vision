@@ -3,6 +3,7 @@ package TUI::Common::Text;
 
 use strict;
 use warnings;
+use utf8;
 
 our $VERSION = '2.000003';
 $VERSION =~ tr/_//d;
@@ -10,6 +11,7 @@ our $AUTHORITY = 'cpan:BRICKPOOL';
 
 use File::Spec ();
 
+use TUI::Common::CodePage qw( %UTF8_TO_CP437 );
 use TUI::Common::Locale (
   Class    => 'TUI::Vision',
   Style    => 'gettext',
@@ -21,39 +23,45 @@ use TUI::Common::Locale (
 no warnings 'once';
 
 # We use the UnitedStates code page (cp437)
+my $toCP437 = sub {
+  my ( $text ) = @_;
+  return pack 'C*' => map {
+    exists $UTF8_TO_CP437{$_}
+      ? $UTF8_TO_CP437{$_}
+      : die sprintf( "No CP437 mapping for U+%04X\n", ord );
+  } split //, $text;
+};
 
 # TVTEXT1.CPP
-$TUI::Views::View::specialChars =
-  [ "\xAF", "\xAE", "\x1A", "\x1B", ' ', ' ' ];
-  # cp437: "»«→←  "
+$TUI::Views::View::specialChars = [
+  map { $toCP437->( $_ ) } ( '»', '«', '→', '←', ' ', ' ' )
+];
 
 $TUI::Dialogs::RadioButtons::button = " ( ) ";
 
 $TUI::Menus::MenuBox::frameChars =
-  " \xDA\xC4\xBF  \xC0\xC4\xD9  \xB3 \xB3  \xC3\xC4\xB4 ";
-  # cp437: " ┌─┐  └─┘  │ │  ├─┤ "
+  ( ' ┌─┐  └─┘  │ │  ├─┤ ' )->$toCP437();
 
 $TUI::Views::Frame::initFrame =
   "\x06\x0A\x0C\x05\x00\x05\x03\x0A\x09\x16\x1A\x1C\x15\x00\x15\x13\x1A\x19";
   # Indices into frameChars: "┌─┐│ │└─┘╔═╗║ ║╚═╝"
 
-$TUI::Views::Frame::frameChars =
-  "   \xC0 \xB3\xDA\xC3 \xD9\xC4\xC1\xBF\xB4\xC2\xC5".
-  "   \xC8 \xBA\xC9\xC7 \xBC\xCD\xCF\xBB\xB6\xD1 ";
-  # cp437: "   └ │┌├ ┘─┴┐┤┬┼"
-  #        "   ╚ ║╔╟ ╝═╧╗╢╤ "
+$TUI::Views::Frame::frameChars = $toCP437->(
+  '   └ │┌├ ┘─┴┐┤┬┼' .
+  '   ╚ ║╔╟ ╝═╧╗╢╤ '
+);
 
-$TUI::Views::Frame::closeIcon  = "[~\xFE~]";      # cp437: "[~■~]"
-$TUI::Views::Frame::zoomIcon   = "[~\x18~]";      # cp437: "[~↑~]"
-$TUI::Views::Frame::unZoomIcon = "[~\x12~]";      # cp437: "[~↕~]"
-$TUI::Views::Frame::dragIcon   = "~\xC4\xD9~";    # cp437: "~─┘~"
+$TUI::Views::Frame::closeIcon  = ( '[~■~]' )->$toCP437();
+$TUI::Views::Frame::zoomIcon   = ( '[~↑~]' )->$toCP437();
+$TUI::Views::Frame::unZoomIcon = ( '[~↕~]' )->$toCP437();
+$TUI::Views::Frame::dragIcon   = ( '~─┘~' )->$toCP437();
 
-$TUI::Editors::Indicator::dragFrame   = "\xCD";    # cp437: "═"
-$TUI::Editors::Indicator::normalFrame = "\xC4";    # cp437: "─"
+$TUI::Editors::Indicator::dragFrame   = ( '═' )->$toCP437();
+$TUI::Editors::Indicator::normalFrame = ( '─' )->$toCP437();
 
-$TUI::Dialogs::History::icon = "\xDE~\x19~\xDD";    # cp437: "▐~↓~▌"
-
-$TUI::ColorSel::ColorSelector::icon = "\xDB";    # cp437: "█"
+$TUI::Dialogs::History::icon = ( '▐~↓~▌' )->$toCP437();
+  
+$TUI::ColorSel::ColorSelector::icon = ( '█' )->$toCP437();
 
 $TUI::ColorSel::MonoSelector::button    = " ( ) ";
 $TUI::ColorSel::MonoSelector::normal    = t("Normal");
@@ -71,25 +79,25 @@ $TUI::ColorSel::ColorDialog::colorText  = t("Color");
 $TUI::ColorSel::ColorDialog::okText     = t("O~K~");
 $TUI::ColorSel::ColorDialog::cancelText = t("Cancel");
 
-$TUI::Dialogs::InputLine::rightArrow = "\x10";    # cp437: "►"
-$TUI::Dialogs::InputLine::leftArrow  = "\x11";    # cp437: "◄"
+$TUI::Dialogs::InputLine::rightArrow = ( '▶' )->$toCP437();
+$TUI::Dialogs::InputLine::leftArrow  = ( '◀' )->$toCP437();
 
-$TUI::Menus::StatusLine::hintSeparator = "\xB3 "; # cp437: "│ "
+$TUI::Menus::StatusLine::hintSeparator = ( '│ ' )->$toCP437();
 
 $TUI::Dialogs::CheckBoxes::button = " [ ] ";
 
-$TUI::Views::ScrollBar::vChars = "\x1E\x1F\xB1\xFE\xB2";    # cp437: "▲▼░■▒"
-$TUI::Views::ScrollBar::hChars = "\x11\x10\xB1\xFE\xB2";    # cp437: "◄►░■▒"
+$TUI::Views::ScrollBar::vChars = ( '▲▼▒■▓' )->$toCP437();
+$TUI::Views::ScrollBar::hChars = ( '◀▶▒■▓' )->$toCP437();
 
-$TUI::Dialogs::Button::shadows = "\xDC\xDB\xDF";    # cp437: "▄█▀"
+$TUI::Dialogs::Button::shadows = ( '▄█▀' )->$toCP437();
 $TUI::Dialogs::Button::markers = "[]";
 
-$TUI::StdDlg::DirListBox::pathDir   = "\xC0\xC4\xC2";    # cp437: "└─┬"
-$TUI::StdDlg::DirListBox::firstDir  = "\xC0\xC2\xC4";    # cp437: "└┬─"
-$TUI::StdDlg::DirListBox::middleDir = " \xC3\xC4";       # cp437: " ├─"
-$TUI::StdDlg::DirListBox::lastDir   = " \xC0\xC4";       # cp437: " └─"
+$TUI::StdDlg::DirListBox::pathDir   = ( '└─┬' )->$toCP437();
+$TUI::StdDlg::DirListBox::firstDir  = ( '└┬─' )->$toCP437();
+$TUI::StdDlg::DirListBox::middleDir = ( ' ├─' )->$toCP437();
+$TUI::StdDlg::DirListBox::lastDir   = ( ' └─' )->$toCP437();
 $TUI::StdDlg::DirListBox::drives    = t("Drives");
-$TUI::StdDlg::DirListBox::graphics  = "\xC0\xC3\xC4";    # cp437: "└├─"
+$TUI::StdDlg::DirListBox::graphics  = ( '└├─' )->$toCP437();
 
 $TUI::Editors::FileEditor::backupExt = '.BAK';
 
@@ -155,7 +163,7 @@ $TUI::StdDlg::FileInfoPane::months = [ '', map { t($_) } qw(
   Jul Aug Sep Oct Nov Dec
 )];
 
-$TUI::App::DeskTop::defaultBkgrnd = "\xB0";    # cp437: "░"
+$TUI::App::DeskTop::defaultBkgrnd = ( '░' )->$toCP437();
 
 $TUI::Drivers::SystemError::errorString = [ map { t($_) } (
   "Disk in drive %c is write protected",
@@ -185,9 +193,16 @@ $TUI::Drivers::SystemError::errorString = [ map { t($_) } (
 $TUI::Drivers::SystemError::sRetryOrCancel = t("~Enter~ Retry  ~Esc~ Cancel");
 
 # TOUTLINE.CPP
-$TUI::Outline::OutlineViewer::graphChars = 
-  "\x20\xB3\xC3\xC0\xC4\xC4+\xC4";
-  # cp437: " │├└──+─"
+$TUI::Outline::OutlineViewer::graphChars = ( ' │├└──+─' )->$toCP437();
+
+# CALC.CPP
+$TUI::Gadgets::Calculator::keyChar = [ map { $toCP437->( $_ ) } (
+  "C", "←", "%", "±",
+  "7", "8", "9", "/",
+  "4", "5", "6", "*",
+  "1", "2", "3", "-",
+  "0", ".", "=", "+",
+) ];
 
 1;
 

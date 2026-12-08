@@ -246,6 +246,8 @@ inventory.
   $inverse             TMonoSelector          Inverse text attribute
   $itemText            TColorDialog           Color item label
 
+  $keyChar             TCalculator            Calculator key characters
+
   $lastButtons         HardwareInfo::Termbox  Previous mouse button state
   $lastDir             TDirListBox            Last directory tree element
   $lastMouse           TEventQueue            Previous mouse state

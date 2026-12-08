@@ -30,6 +30,13 @@ lib/TUI/ColorSel/ColorSelector.pm
 lib/TUI/ColorSel/Const.pm
 lib/TUI/ColorSel/MonoSelector.pm
 lib/TUI/Common.pm
+lib/TUI/Common/CodePage.pm
+lib/TUI/Common/CodePage/cp1255.pm
+lib/TUI/Common/CodePage/cp125x.pm
+lib/TUI/Common/CodePage/cp20127.pm
+lib/TUI/Common/CodePage/cp437.pm
+lib/TUI/Common/CodePage/cp65001.pm
+lib/TUI/Common/CodePage/cp874.pm
 lib/TUI/Common/Const.pm
 lib/TUI/Common/Locale.pm
 lib/TUI/Common/Text.pm

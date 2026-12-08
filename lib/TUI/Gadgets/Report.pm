@@ -15,7 +15,6 @@ our @EXPORT = qw(
   new_TReport
 );
 
-use Encode;
 use File::Spec ();
 use TUI::toolkit;
 use TUI::toolkit::Types qw( :Object );
@@ -55,7 +54,7 @@ sub draw {    # void ()
   my $code  = $self->{asciiChar};
   my $char  = $code == 0 ? ' ' : chr( $code );
   my $str   = loc( "  Char: %1 Decimal: %2 Hex %3     ",
-    Encode::decode( cp437 => $char ), 
+    $char, 
     sprintf( '%3d', $code ), 
     sprintf( '%2X', $code )
   );
