@@ -220,7 +220,12 @@ sub draw {    # void ()
         $b->moveStr( $curCol + 1, $emptyText, $self->getColor( 1 ) );
       }
 
-      $b->moveChar( $curCol + $colWidth - 1, chr 179, $self->getColor( 5 ), 1 );
+      $b->moveChar( 
+        $curCol + $colWidth - 1, 
+        substr( $TUI::Views::Frame::frameChars, 5, 1 ), 
+        $self->getColor( 5 ), 
+        1,
+      );
     } #/ for ( $j = 0 ; $j < $self...)
 
     $self->writeLine( 0, $i, $self->{size}{x}, 1, $b );

@@ -28,6 +28,7 @@ use TUI::Common::Locale (
   Path     => File::Spec->catdir( 'locale', 'TUI', 'Vision' ),
   Encoding => 'cp437',
 );
+use TUI::Common::Text;
 use TUI::Drivers::Const qw(
   :evXXXX
   kbDown
@@ -144,7 +145,10 @@ sub draw {    # void ()
   $buf->moveChar( 0, ' ', $color, 22 );
   $buf->moveStr( 0,
     sprintf( '%9s %4d %s  %s ', 
-      $monthNames[ $month ], $year, chr( 30 ), chr( 31 ) ),
+      $monthNames[ $month ], $year,
+      substr( $TUI::Views::ScrollBar::vChars, 0, 1 ),
+      substr( $TUI::Views::ScrollBar::vChars, 1, 1 )
+    ),
     $color );
   $self->writeLine( 0, 0, 22, 1, $buf );
 

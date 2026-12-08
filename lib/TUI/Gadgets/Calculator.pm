@@ -25,6 +25,7 @@ use TUI::toolkit::Types qw(
   :types
 );
 
+use TUI::Common::Text;
 use TUI::Common::Locale (
   Class    => 'TUI::Vision',
   Style    => 'gettext',
@@ -52,13 +53,7 @@ sub new_TCalculator { __PACKAGE__->from(@_) }
 extends TDialog;
 
 # button captions, row by row
-my @keyChar = (
-  "C", "\x1B", "%", "\xF1",    # 0x1B is escape, 0xF1 is the +/- char
-  "7", "8",    "9", "/",
-  "4", "5",    "6", "*",
-  "1", "2",    "3", "-",
-  "0", ".",    "=", "+",
-);
+our $keyChar;
 
 sub BUILDARGS {    # \%args (%args)
   state $sig = signature(
@@ -81,12 +76,12 @@ sub BUILD {    # void (\%args)
 
   $self->{options} |= ofFirstClick;
 
-  for my $i ( 0 .. $#keyChar ) {
-    my $x = ( $i % 4 ) * 5 + 2;
+  for my $i ( 0 .. $#$keyChar ) {
+    my $x =    ( $i % 4 ) * 5 + 2;
     my $y = int( $i / 4 ) * 2 + 4;
     my $button = TButton->new(
       bounds  => TRect->new( ax => $x, ay => $y, bx => $x + 5, by => $y + 2 ),
-      title   => $keyChar[$i],
+      title   => $keyChar->[$i],
       command => cmCalcButton,
       flags   => bfNormal | bfBroadcast,
     );
@@ -147,6 +142,14 @@ C<TCalculator> is a dialog that hosts twenty buttons and a
 L<TCalcDisplay|TUI::Gadgets::CalcDisplay>. Each button broadcasts
 C<cmCalcButton> with its caption as the key, and the display evaluates
 the key sequence.
+
+=head1 VARIABLES
+
+=head2 keyChar
+
+  our $keyChar;
+
+Array of button captions, row by row. 
 
 =head1 CONSTRUCTOR
 

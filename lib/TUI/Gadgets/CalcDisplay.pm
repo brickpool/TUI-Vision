@@ -224,7 +224,7 @@ $calcKey = sub {    # void ($key)
       last;
     };
 
-    /\A[\x08\x1B]\z/ and do {    # backspace and escape
+    /\A[<\x08\x1B]\z/ and do {    # <, backspace and escape
       $self->$checkFirst();
       if ( length( $self->{number} ) == 1 ) {
         $self->{number} = '0';

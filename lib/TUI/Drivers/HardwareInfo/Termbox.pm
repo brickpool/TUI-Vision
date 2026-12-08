@@ -36,6 +36,10 @@ use Termbox qw( :all );
 use Time::HiRes qw( time );
 use TUI::toolkit::boolean;
 
+use TUI::Common::CodePage qw(
+  @CP437_TO_UTF8
+  %UTF8_TO_CP437
+);
 use TUI::Drivers::Const qw(
   evCommand
   evKeyDown
@@ -171,77 +175,6 @@ my $initialized = false;
 my $cursorSize  = 15;
 my @lastSize    = ( 0, 0 );
 my $tb_event    = Termbox::Event->new();
-
-# Codepage 437 to Unicode translation map.
-my @CP437_TO_UTF8 = (
-  ord "\x{2007}", ord "\x{263a}", ord "\x{263b}", ord "\x{2665}",
-  ord "\x{2666}", ord "\x{2663}", ord "\x{2660}", ord "\x{2022}",
-  ord "\x{25d8}", ord "\x{25cb}", ord "\x{25d9}", ord "\x{2642}",
-  ord "\x{2640}", ord "\x{266a}", ord "\x{266b}", ord "\x{263c}",
-  # Termius has 25b6 and 25c0 here, which are better unicode equivalents.
-  # ord "\x{25ba}", ord "\x{25c4}", ord "\x{2195}", ord "\x{203c}",
-  ord "\x{25b6}", ord "\x{25c0}", ord "\x{2195}", ord "\x{203c}",
-  ord "\x{00b6}", ord "\x{00a7}", ord "\x{25ac}", ord "\x{21a8}",
-  ord "\x{2191}", ord "\x{2193}", ord "\x{2192}", ord "\x{2190}",
-  ord "\x{221f}", ord "\x{2194}", ord "\x{25b2}", ord "\x{25bc}",
-  ord "\x{0020}", ord "\x{0021}", ord "\x{0022}", ord "\x{0023}",
-  ord "\x{0024}", ord "\x{0025}", ord "\x{0026}", ord "\x{0027}",
-  ord "\x{0028}", ord "\x{0029}", ord "\x{002a}", ord "\x{002b}",
-  ord "\x{002c}", ord "\x{002d}", ord "\x{002e}", ord "\x{002f}",
-  ord "\x{0030}", ord "\x{0031}", ord "\x{0032}", ord "\x{0033}",
-  ord "\x{0034}", ord "\x{0035}", ord "\x{0036}", ord "\x{0037}",
-  ord "\x{0038}", ord "\x{0039}", ord "\x{003a}", ord "\x{003b}",
-  ord "\x{003c}", ord "\x{003d}", ord "\x{003e}", ord "\x{003f}",
-  ord "\x{0040}", ord "\x{0041}", ord "\x{0042}", ord "\x{0043}",
-  ord "\x{0044}", ord "\x{0045}", ord "\x{0046}", ord "\x{0047}",
-  ord "\x{0048}", ord "\x{0049}", ord "\x{004a}", ord "\x{004b}",
-  ord "\x{004c}", ord "\x{004d}", ord "\x{004e}", ord "\x{004f}",
-  ord "\x{0050}", ord "\x{0051}", ord "\x{0052}", ord "\x{0053}",
-  ord "\x{0054}", ord "\x{0055}", ord "\x{0056}", ord "\x{0057}",
-  ord "\x{0058}", ord "\x{0059}", ord "\x{005a}", ord "\x{005b}",
-  ord "\x{005c}", ord "\x{005d}", ord "\x{005e}", ord "\x{005f}",
-  ord "\x{0060}", ord "\x{0061}", ord "\x{0062}", ord "\x{0063}",
-  ord "\x{0064}", ord "\x{0065}", ord "\x{0066}", ord "\x{0067}",
-  ord "\x{0068}", ord "\x{0069}", ord "\x{006a}", ord "\x{006b}",
-  ord "\x{006c}", ord "\x{006d}", ord "\x{006e}", ord "\x{006f}",
-  ord "\x{0070}", ord "\x{0071}", ord "\x{0072}", ord "\x{0073}",
-  ord "\x{0074}", ord "\x{0075}", ord "\x{0076}", ord "\x{0077}",
-  ord "\x{0078}", ord "\x{0079}", ord "\x{007a}", ord "\x{007b}",
-  ord "\x{007c}", ord "\x{007d}", ord "\x{007e}", ord "\x{2302}",
-  ord "\x{00c7}", ord "\x{00fc}", ord "\x{00e9}", ord "\x{00e2}",
-  ord "\x{00e4}", ord "\x{00e0}", ord "\x{00e5}", ord "\x{00e7}",
-  ord "\x{00ea}", ord "\x{00eb}", ord "\x{00e8}", ord "\x{00ef}",
-  ord "\x{00ee}", ord "\x{00ec}", ord "\x{00c4}", ord "\x{00c5}",
-  ord "\x{00c9}", ord "\x{00e6}", ord "\x{00c6}", ord "\x{00f4}",
-  ord "\x{00f6}", ord "\x{00f2}", ord "\x{00fb}", ord "\x{00f9}",
-  ord "\x{00ff}", ord "\x{00d6}", ord "\x{00dc}", ord "\x{00a2}",
-  ord "\x{00a3}", ord "\x{00a5}", ord "\x{20a7}", ord "\x{0192}",
-  ord "\x{00e1}", ord "\x{00ed}", ord "\x{00f3}", ord "\x{00fa}",
-  ord "\x{00f1}", ord "\x{00d1}", ord "\x{00aa}", ord "\x{00ba}",
-  ord "\x{00bf}", ord "\x{2310}", ord "\x{00ac}", ord "\x{00bd}",
-  ord "\x{00bc}", ord "\x{00a1}", ord "\x{00ab}", ord "\x{00bb}",
-  ord "\x{2591}", ord "\x{2592}", ord "\x{2593}", ord "\x{2502}",
-  ord "\x{2524}", ord "\x{2561}", ord "\x{2562}", ord "\x{2556}",
-  ord "\x{2555}", ord "\x{2563}", ord "\x{2551}", ord "\x{2557}",
-  ord "\x{255d}", ord "\x{255c}", ord "\x{255b}", ord "\x{2510}",
-  ord "\x{2514}", ord "\x{2534}", ord "\x{252c}", ord "\x{251c}",
-  ord "\x{2500}", ord "\x{253c}", ord "\x{255e}", ord "\x{255f}",
-  ord "\x{255a}", ord "\x{2554}", ord "\x{2569}", ord "\x{2566}",
-  ord "\x{2560}", ord "\x{2550}", ord "\x{256c}", ord "\x{2567}",
-  ord "\x{2568}", ord "\x{2564}", ord "\x{2565}", ord "\x{2559}",
-  ord "\x{2558}", ord "\x{2552}", ord "\x{2553}", ord "\x{256b}",
-  ord "\x{256a}", ord "\x{2518}", ord "\x{250c}", ord "\x{2588}",
-  ord "\x{2584}", ord "\x{258c}", ord "\x{2590}", ord "\x{2580}",
-  ord "\x{03b1}", ord "\x{00df}", ord "\x{0393}", ord "\x{03c0}",
-  ord "\x{03a3}", ord "\x{03c3}", ord "\x{00b5}", ord "\x{03c4}",
-  ord "\x{03a6}", ord "\x{0398}", ord "\x{03a9}", ord "\x{03b4}",
-  ord "\x{221e}", ord "\x{03c6}", ord "\x{03b5}", ord "\x{2229}",
-  ord "\x{2261}", ord "\x{00b1}", ord "\x{2265}", ord "\x{2264}",
-  ord "\x{2320}", ord "\x{2321}", ord "\x{00f7}", ord "\x{2248}",
-  ord "\x{00b0}", ord "\x{2219}", ord "\x{00b7}", ord "\x{221a}",
-  ord "\x{207f}", ord "\x{00b2}", ord "\x{25a0}", ord "\x{00a0}",
-);
-my @UTF8_TO_CP437 = map { chr } @CP437_TO_UTF8;
 
 # Key Event conversion
 my (
@@ -613,7 +546,7 @@ sub screenWrite {         # void ($class, $x, $y, $buf, $len)
 
     # Fast path equivalent for the code below:
     #   my $ch   = Encode::decode( cp437 => $character->getText() );
-    my $ch = $UTF8_TO_CP437[ ord( $$character ) & 0xff ];
+    my $ch = $CP437_TO_UTF8[ ord( $$character ) & 0xff ];
 
     # Cached attribute conversion for the code below:
     #   my $attr = [
@@ -1181,7 +1114,6 @@ my %TB_TO_TV; {
   $TB_TO_TV{ join( ':', TB_MOD_CTRL, TB_KEY_ENTER, 0 ) }
     = kbEnter();
 }
-my %CP437 = map { $CP437_TO_UTF8[$_] => $_ } 0..255;
 
 $convertCharCode = sub {    # $charCode ($event)
   my ( $event ) = @_;
@@ -1189,11 +1121,11 @@ $convertCharCode = sub {    # $charCode ($event)
   my $cp = $event->ch;
 
   # Support the official Unicode values instead only the Termius equivalents
-  return 0x10 if $cp == ord "\x{25ba}";
-  return 0x11 if $cp == ord "\x{25c4}";
+  return 0x10 if $cp == "\x{25ba}";
+  return 0x11 if $cp == "\x{25c4}";
 
-  return $CP437{$cp}
-    if $cp && exists $CP437{$cp};
+  return $UTF8_TO_CP437{$cp}
+    if $cp && exists $UTF8_TO_CP437{$cp};
 
   my $key = $event->key;
 

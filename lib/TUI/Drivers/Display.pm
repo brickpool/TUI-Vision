@@ -22,7 +22,7 @@ use TUI::Drivers::HardwareInfo;
 sub TDisplay() { __PACKAGE__ }
 
 my $getCodePage = sub {
-  if ( $^O eq 'MSWin32' ) {
+  if ( TUI::Drivers::HardwareInfo->isa('TUI::Drivers::HardwareInfo::Win32') ) {
     require Win32;
     return Win32::GetConsoleOutputCP();
   }
@@ -37,62 +37,34 @@ sub updateIntlChars {    # void ($class)
   my $class = shift;
   assert ( $class and !ref $class );
   my $cp = &$getCodePage();
-  # Some 8-bit code pages are supported directly and
-  # preserve the original CP437 frame characters when using UTF-8 with 
-  # Windows Virtual Terminal (VT) mode (CP65001).
-  return 
-    if $cp =~ /^(437|720|737|775|850|852|855|857|858|859|860|861|862|863|865)$/
-    || $cp =~ /^(866|869|65001)$/;
 
-  require TUI::Views::Frame;
-  require TUI::Views::ScrollBar;
-  require TUI::Menus::MenuBox;
-  require TUI::App::DeskTop;
-  if ( $cp == 874 ) {
-    $TUI::Views::Frame::frameChars    = "   ' :.+ '\x96+.+++   ' |.+ '\x97+.++ ";
-    $TUI::Views::Frame::closeIcon     = "[~x~]";
-    $TUI::Views::Frame::zoomIcon      = "[~+~]";
-    $TUI::Views::Frame::unZoomIcon    = "[~-~]";
-    $TUI::Views::Frame::dragIcon      = "~\x97'~";
-    $TUI::Views::ScrollBar::vChars    = "^v # ";
-    $TUI::Views::ScrollBar::hChars    = "<> # ";
-    $TUI::Menus::MenuBox::frameChars  = " .-.  '-'  | |  +-+ ";
-    $TUI::App::DeskTop::defaultBkgrnd = ":";
+  # Select the character tables for the active console codepage.
+  # Unknown codepages and CP65001 use the ASCII fallback.
+  my $variant =
+       $cp =~ /^(437|720|737|775)$/
+    || $cp =~ /^(850|852|855|857|858|859)$/
+    || $cp =~ /^(860|861|862|863|865|866|869)$/ ? 'cp437'   : 
+       $cp == 874                               ? 'cp874'   :
+       $cp == 1255                              ? 'cp1255'  :
+       $cp =~ /^125[0-8]$/                      ? 'cp125x'  :
+       $cp == 65001                             ? 'cp65001' :
+                                                  'cp20127' ;
+
+  my $package = "TUI::Common::CodePage::$variant";
+  my $module = $package;
+  $module =~ s{::}{/}g;
+  $module .= '.pm';
+  require $module;
+  my $lh = $package->new();
+
+  require TUI::Common::Text;
+  require TUI::Common::CodePage::cp20127;
+
+  no strict 'refs';
+  for my $key ( keys %TUI::Common::CodePage::cp20127::Lexicon ) {
+    ${$key} = $lh->maketext( $key );
   }
-  elsif ( $cp =~ /^(1250|1251|1252|1253|1254|1256|1257|1258)$/ ) {
-    $TUI::Views::Frame::frameChars    = "   ' \xA6.+ '\x96+.+++   ' |.+ '\x97+.+"
-                                     . "+ ";
-    $TUI::Views::Frame::closeIcon     = "[~\xD7~]";
-    $TUI::Views::Frame::zoomIcon      = "[~+~]";
-    $TUI::Views::Frame::unZoomIcon    = "[~\xB1~]";
-    $TUI::Views::Frame::dragIcon      = "~\x97'~";
-    $TUI::Views::ScrollBar::vChars    = "^v \xA4 ";
-    $TUI::Views::ScrollBar::hChars    = "<> \xA4 ";
-    $TUI::Menus::MenuBox::frameChars  = " .\x97.  '\x97'  | |  +\x97+ ";
-    $TUI::App::DeskTop::defaultBkgrnd = ":";
-  }
-  elsif ( $cp == 1255 ) {
-    $TUI::Views::Frame::frameChars    = "   ' :.+ '\x96+.+++   ' |.+ '\x97+.++ ";
-    $TUI::Views::Frame::closeIcon     = "[~x~]";
-    $TUI::Views::Frame::zoomIcon      = "[~+~]";
-    $TUI::Views::Frame::unZoomIcon    = "[~\xB1~]";
-    $TUI::Views::Frame::dragIcon      = "~\x97'~";
-    $TUI::Views::ScrollBar::vChars    = "^v # ";
-    $TUI::Views::ScrollBar::hChars    = "<> # ";
-    $TUI::Menus::MenuBox::frameChars  = " .\x97.  '\x97'  | |  +\x97+ ";
-    $TUI::App::DeskTop::defaultBkgrnd = ":";
-  }
-  else {
-    $TUI::Views::Frame::frameChars    = "   ' :.+ '-+.+++   ' |.+ '=+.++ ";
-    $TUI::Views::Frame::closeIcon     = "[~x~]";
-    $TUI::Views::Frame::zoomIcon      = "[~+~]";
-    $TUI::Views::Frame::unZoomIcon    = "[~-~]";
-    $TUI::Views::Frame::dragIcon      = "~-'~";
-    $TUI::Views::ScrollBar::vChars    = "^v # ";
-    $TUI::Views::ScrollBar::hChars    = "<> # ";
-    $TUI::Menus::MenuBox::frameChars  = " .-.  '-'  | |  +-+ ";
-    $TUI::App::DeskTop::defaultBkgrnd = ":";
-  }
+
   return;
 } #/ sub updateIntlChars
 

@@ -359,8 +359,8 @@ by C<TDirListBox>.
 
 =head2 $pathDir
 
-Defines the character sequence (I<Str>) used to display the path directory prefix.
-The default value uses CP437 line-drawing characters.
+Defines the character sequence (I<Str>) used to display the path directory 
+prefix.The default value uses CP437 line-drawing characters.
 
 =head2 $firstDir
 
