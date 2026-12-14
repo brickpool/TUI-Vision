@@ -434,6 +434,15 @@ $getActiveRect = sub {    # $rect ()
   ...;
 };
 
+# Converts a VBDOS access key ("&O", "&&" for "&") into a "~O~" hot key.
+my $captionToTitle = sub {    # $title ($caption)
+  my ( $caption ) = @_;
+  assert ( @_ == 1 );
+  assert ( is_Str $caption );
+  $caption =~ s/&(?:(&)|(.))/defined $1 ? '&' : "~$2~"/ge;
+  return $caption;
+};
+
 sub write :method {    # void ($os)
   state $sig = signature(
     method => Object,
@@ -450,13 +459,11 @@ sub write :method {    # void ($os)
   return;
 }
 
-sub read :method {    # $self ($is)
-  state $sig = signature(
-    method => Object,
-    pos    => [Object],
-  );
-  my ( $self, $is ) = $sig->( @_ );
-  $self->SUPER::read( $is );
+my $init = sub {    # $self ($is)
+  my ( $self, $is ) = @_;
+  assert ( @_ == 2 );
+  assert ( is_Object $self );
+  assert ( is_Object $is );
   $self->{title}     = $is->get();
   $self->{command}   = $is->get();
   $self->{flags}     = $is->get();
@@ -468,6 +475,46 @@ sub read :method {    # $self ($is)
     $self->{state} |= sfDisabled;
   }
   return $self;
+};
+
+sub read :method {    # $self ($is)
+  state $sig = signature(
+    method => Object,
+    pos    => [Object],
+  );
+  my ( $self, $is ) = $sig->( @_ );
+  $self->SUPER::read( $is );
+  return $self->$init( $is );
+}
+
+sub load {    # $self ($is)
+  state $sig = signature(
+    method => Object,
+    pos    => [Object],
+  );
+  my ( $self, $is ) = $sig->( @_ );
+  $self->SUPER::load( $is );
+  my $properties = $is->read()->{properties};
+
+  my $title = $self->{title};
+  $title = $captionToTitle->( $properties->{Caption} )
+    if defined $properties->{Caption};
+  my $command = $self->{command};
+  my $flags = $self->{flags};
+  if ( defined $properties->{Default} ) {
+    $flags = $properties->{Default}
+      ? $flags | bfDefault
+      : $flags & ~bfDefault;
+  }
+  my $amDefault = ( $flags & bfDefault ) != 0;
+  $is->put(
+    $title,
+    $command,
+    $flags,
+    $amDefault ? 1 : 0,
+  );
+
+  return $self->$init( $is );
 }
 
 sub build {    # $obj ()
@@ -654,6 +701,17 @@ Returns the drawing palette for the button control.
   $btn->handleEvent($event);
 
 Processes mouse clicks, key presses, and broadcast events for the button.
+
+=head2 load
+
+  $btn->load($stream);
+
+Loads the button from the FRM node of a
+L<TResourceStream|TUI::Objects::ResourceStream>, after the inherited
+L<TView|TUI::Views::View> properties. C<Caption> sets C<title>, converting the
+access key C<&O> to the hot key C<~O~> and C<&&> to C<&>. A true C<Default>
+sets C<bfDefault> in C<flags> and C<amDefault>. Missing properties keep their
+current values. Returns the button.
 
 =head2 makeDefault
 

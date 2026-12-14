@@ -23,6 +23,7 @@ use TUI::Objects::StringCollection;
 use TUI::Objects::StringList;
 use TUI::Objects::StrListMaker;
 use TUI::Objects::Stream;
+use TUI::Objects::ResourceStream;
 
 sub import {
   my $target = caller;
@@ -38,6 +39,7 @@ sub import {
   TUI::Objects::StringList->import::into( $target );
   TUI::Objects::StrListMaker->import::into( $target );
   TUI::Objects::Stream->import::into( $target );
+  TUI::Objects::ResourceStream->import::into( $target );
 }
 
 sub unimport {
@@ -54,6 +56,7 @@ sub unimport {
   TUI::Objects::StringList->unimport::out_of( $caller );
   TUI::Objects::StrListMaker->unimport::out_of( $caller );
   TUI::Objects::Stream->unimport::out_of( $caller );
+  TUI::Objects::ResourceStream->unimport::out_of( $caller );
 }
 
 1

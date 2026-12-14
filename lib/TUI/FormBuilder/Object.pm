@@ -26,7 +26,6 @@ sub new {
     node       => $node,
     properties => undef,
     children   => undef,
-    target     => undef,
   }, $class;
 
   weaken( $self->{context} );
@@ -114,19 +113,6 @@ sub children {
   $self->{children} = \@children;
 
   return @children;
-}
-
-sub build {
-  my $self = shift;
-
-  return $self->{target} if $self->{target};
-
-  my $context = $self->{context}
-    or die 'Build context is no longer available';
-
-  $self->{target} = $context->build( $self );
-
-  return $self->{target};
 }
 
 sub unconsumed_properties {

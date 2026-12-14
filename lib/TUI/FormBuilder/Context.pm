@@ -14,7 +14,6 @@ sub new {
     parser   => $args{parser} // TUI::FormBuilder::Parser->new,
     classes  => [],
     root     => undef,
-    building => {},
   }, $class;
 
   $self->register_class( $_ ) for @{ $args{classes} // [] };
@@ -47,7 +46,7 @@ sub load_file {
     node    => $ast->{form},
   );
 
-  return $self->{root}->build;
+  return;
 }
 
 sub load_string {
@@ -60,7 +59,7 @@ sub load_string {
     node    => $ast->{form},
   );
 
-  return $self->{root}->build;
+  return;
 }
 
 sub class_for {
@@ -76,28 +75,6 @@ sub class_for {
     $object->name,
   );
 }
-
-sub build {
-  my ( $self, $object ) = @_;
-
-  my $id = "$object";
-
-  die sprintf(
-    'Recursive build detected for %s %s',
-    $object->type,
-    $object->name,
-  ) if $self->{building}{$id};
-
-  local $self->{building}{$id} = 1;
-
-  my $mapping = $self->class_for( $object );
-  my $target  = $mapping->target_class;
-
-  die "$target does not provide load()"
-    unless $target->can( 'load' );
-
-  return $target->load( $object );
-} #/ sub build
 
 sub unconsumed_properties {
   my $self = shift;

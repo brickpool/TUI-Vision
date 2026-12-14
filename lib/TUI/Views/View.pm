@@ -1508,13 +1508,11 @@ sub write :method {    # void ($os)
   return;
 }
 
-sub read :method {    # $self ($is)
-  state $sig = signature(
-    method => Object,
-    pos    => [Object],
-  );
-  my ( $self, $is ) = $sig->( @_ );
-  assert ( Storable::is_retrieving );
+my $init = sub {    # $self ($is)
+  my ( $self, $is ) = @_;
+  assert ( @_ == 2 );
+  assert ( is_Object $self );
+  assert ( is_Object $is );
 
   $self->{origin}    = $is->get();
   $self->{size}      = $is->get();
@@ -1529,6 +1527,47 @@ sub read :method {    # $self ($is)
   $self->next( undef );
 
   return $self;
+};
+
+sub read :method {    # $self ($is)
+  state $sig = signature(
+    method => Object,
+    pos    => [Object],
+  );
+  my ( $self, $is ) = $sig->( @_ );
+  assert ( Storable::is_retrieving );
+  return $self->$init( $is );
+}
+
+sub load {    # $self ($is)
+  state $sig = signature(
+    method => Object,
+    pos    => [Object],
+  );
+  my ( $self, $is ) = $sig->( @_ );
+
+  my $properties = $is->read()->{properties};
+  my $saveState =
+    $self->{state} & ~( sfActive | sfSelected | sfFocused | sfExposed );
+  $is->put(
+    TPoint->new(
+      x => $properties->{Left} // $self->{origin}{x},
+      y => $properties->{Top}  // $self->{origin}{y},
+    ),
+    TPoint->new(
+      x => $properties->{Width}  // $self->{size}{x},
+      y => $properties->{Height} // $self->{size}{y},
+    ),
+    $self->{cursor},
+    $self->{growMode},
+    $self->{dragMode},
+    $self->{helpCtx},
+    $saveState,
+    $self->{options},
+    $self->{eventMask},
+  );
+
+  return $self->$init( $is );
 }
 
 1
@@ -1986,6 +2025,15 @@ Hides the cursor in the view.
   $self->keyEvent($event);
 
 Handles a key event.
+
+=head2 load
+
+  $self->load($stream);
+
+Loads the view geometry from the FRM node of a
+L<TResourceStream|TUI::Objects::ResourceStream>. C<Left> and C<Top> set
+C<origin>, C<Width> and C<Height> set C<size>; missing properties keep their
+current values. The node is not changed. Returns the view.
 
 =head2 locate
 

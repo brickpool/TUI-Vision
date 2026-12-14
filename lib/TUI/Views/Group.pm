@@ -1060,13 +1060,11 @@ sub write :method {    # void ($os)
   return;
 }
 
-sub read :method {    # $self ($is)
-  state $sig = signature(
-    method => Object,
-    pos    => [Object],
-  );
-  my ( $self, $is ) = $sig->( @_ );
-  $self->SUPER::read( $is );
+my $init = sub {    # $self ($is)
+  my ( $self, $is ) = @_;
+  assert ( @_ == 2 );
+  assert ( is_Object $self );
+  assert ( is_Object $is );
   $self->{clip} = $self->getExtent();
   my $ownerSave = $self->{owner};
   $self->owner( $self );
@@ -1089,6 +1087,16 @@ sub read :method {    # $self ($is)
   $self->awaken()
     unless defined $ownerGroup;
   return $self;
+};
+
+sub read :method {    # $self ($is)
+  state $sig = signature(
+    method => Object,
+    pos    => [Object],
+  );
+  my ( $self, $is ) = $sig->( @_ );
+  $self->SUPER::read( $is );
+  return $self->$init( $is );
 }
 
 1

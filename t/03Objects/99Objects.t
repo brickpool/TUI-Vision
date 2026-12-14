@@ -19,5 +19,6 @@ isa_ok( new_TStringCollection( 0, 0 ), TStringCollection );
 isa_ok( new_TStringList(), TStringList );
 isa_ok( new_TStrListMaker( 128, 16 ), TStrListMaker );
 isa_ok( new_TStream(), TStream );
+isa_ok( new_TResourceStream( {} ), TResourceStream );
 
 done_testing();

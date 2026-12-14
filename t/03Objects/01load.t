@@ -16,6 +16,7 @@ BEGIN {
   use_ok 'TUI::Objects::StringList';
   use_ok 'TUI::Objects::StrListMaker';
   use_ok 'TUI::Objects::Stream';
+  use_ok 'TUI::Objects::ResourceStream';
 }
 
 isa_ok( TObject->new(), TObject );
@@ -29,5 +30,6 @@ isa_ok( TStringCollection->new( limit => 0, delta => 0 ), TStringCollection );
 isa_ok( TStringList->new(), TStringList );
 isa_ok( TStrListMaker->new( strSize => 0, indexSize => 0 ), TStrListMaker );
 isa_ok( TStream->new(), TStream );
+isa_ok( TResourceStream->new( {} ), TResourceStream );
 
 done_testing();
