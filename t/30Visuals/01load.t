@@ -3,12 +3,19 @@ use warnings;
 
 use Test::More;
 
+use File::Spec;
+use File::Temp qw( tempdir );
+
 BEGIN {
   use_ok 'TUI::Objects::Rect';
   use_ok 'TUI::Visuals::Button';
+  use_ok 'TUI::Visuals::Const';
   use_ok 'TUI::Visuals::InputLine';
+  use_ok 'TUI::Visuals::FileInputLine';
   use_ok 'TUI::Visuals::ListBox';
   use_ok 'TUI::Visuals::ScrollList';
+  use_ok 'TUI::Visuals::FileSelect';
+  use_ok 'TUI::Visuals::FileInput';
 }
 
 isa_ok(
@@ -25,6 +32,12 @@ isa_ok(
   VInputLine->new( bounds => TRect->new(), maxLen => 20, label => 'Name' ),
   VInputLine
 );
+isa_ok(
+  VFileInputLine->new(
+    bounds => TRect->new(), maxLen => 20, label => 'Name'
+  ),
+  VFileInputLine
+);
 isa_ok( new_VListBox( TRect->new(), 1, undef ), VListBox );
 isa_ok(
   VScrollList->new(
@@ -36,6 +49,21 @@ isa_ok(
     newListCommand => 0,
   ),
   VScrollList
+);
+my $dir = tempdir( CLEANUP => 1 );
+isa_ok(
+  VFileSelect->new(
+    path   => File::Spec->catfile( $dir, '*' ),
+    header => 'Files',
+  ),
+  VFileSelect
+);
+isa_ok(
+  VFileInput->new(
+    path   => File::Spec->catfile( $dir, '*' ),
+    header => 'Files',
+  ),
+  VFileInput
 );
 
 done_testing();
