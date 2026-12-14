@@ -2,23 +2,34 @@ use strict;
 use warnings;
 
 use Test::More;
+
+use File::Spec;
+use File::Temp qw( tempdir );
 use Storable qw( freeze thaw );
 
 BEGIN {
   use_ok 'TUI::Objects::Rect';
+  use_ok 'TUI::Objects::Stream';
   use_ok 'TUI::Objects::StringCollection';
   use_ok 'TUI::Views::Const', qw( cmOK );
   use_ok 'TUI::Visuals::Button';
   use_ok 'TUI::Visuals::InputLine';
+  use_ok 'TUI::Visuals::FileInputLine';
   use_ok 'TUI::Visuals::ListBox';
   use_ok 'TUI::Visuals::ScrollList';
+  use_ok 'TUI::Visuals::FileSelect';
+  use_ok 'TUI::Visuals::FileDialog';
 }
 
 subtest 'VButton Storable roundtrip' => sub {
   my $button = new_VButton( TRect->new(), 'Button', 300, 0 );
-  my $restored = thaw( freeze( $button ) );
-  isa_ok( $restored, VButton );
-  is( $restored->{title}, 'Button', 'preserves button title' );
+  for my $color ( 2, 5 ) {
+    $button->backColor( $color );
+    my $restored = thaw( freeze( $button ) );
+    isa_ok( $restored, VButton );
+    is( $restored->{title}, 'Button', 'preserves button title' );
+    is( $restored->backColor(), $color, 'preserves background color' );
+  }
 };
 
 subtest 'VInputLine Storable roundtrip' => sub {
@@ -26,6 +37,15 @@ subtest 'VInputLine Storable roundtrip' => sub {
   my $restored = thaw( freeze( $input ) );
   isa_ok( $restored, VInputLine );
   is( $restored->inputLine->{maxLen}, 20, 'preserves input length' );
+  is( $restored->label->link, $restored->inputLine, 'restores label link' );
+};
+
+subtest 'VFileInputLine Storable roundtrip' => sub {
+  my $input = new_VFileInputLine( TRect->new(), 20, 'Name' );
+  $input->setData( ['example.txt'] );
+  my $restored = thaw( freeze( $input ) );
+  isa_ok( $restored, VFileInputLine );
+  is( $restored->inputLine->data, 'example.txt', 'preserves input text' );
   is( $restored->label->link, $restored->inputLine, 'restores label link' );
 };
 
@@ -63,6 +83,32 @@ subtest 'VScrollList Storable roundtrip' => sub {
   is( $restored->viewer->list->at( 1 ), 'beta',
     'preserves displayed list' );
   is( $restored->label->link, $restored->viewer, 'restores label link' );
+};
+
+subtest 'VFileSelect Storable roundtrip' => sub {
+  my $dir = tempdir( CLEANUP => 1 );
+  my $dialog = new_VFileSelect(
+    File::Spec->catfile( $dir, '*.txt' ), 'Files'
+  );
+  my $restored = thaw( freeze( $dialog ) );
+  isa_ok( $restored, VFileSelect );
+  is( $restored->fSpec, '*.txt', 'preserves file specification' );
+  isa_ok( $restored->fileBox, VScrollList );
+  isa_ok( $restored->dirBox, VScrollList );
+};
+
+subtest 'VFileDialog Storable roundtrip' => sub {
+  my $dir = tempdir( CLEANUP => 1 );
+  my $dialog = new_VFileDialog(
+    File::Spec->catfile( $dir, '*.txt' ), 'Files'
+  );
+  $dialog->input->inputLine->setData( ['other.txt'] );
+  my $restored = thaw( freeze( $dialog ) );
+  isa_ok( $restored, VFileDialog );
+  isa_ok( $restored->input, VFileInputLine );
+  is( $restored->input->owner, $restored, 'restores input ownership' );
+  is( $restored->input->inputLine->data, 'other.txt',
+    'preserves input text' );
 };
 
 done_testing();
