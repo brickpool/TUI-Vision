@@ -13,17 +13,23 @@ use Import::Into;
 
 use TUI::Visuals::Button;
 use TUI::Visuals::InputLine;
+use TUI::Visuals::ListBox;
+use TUI::Visuals::ScrollList;
 
 sub import {
   my $target = caller;
   TUI::Visuals::Button->import::into( $target );
   TUI::Visuals::InputLine->import::into( $target );
+  TUI::Visuals::ListBox->import::into( $target );
+  TUI::Visuals::ScrollList->import::into( $target );
 }
 
 sub unimport {
   my $caller = caller;
   TUI::Visuals::Button->unimport::out_of( $caller );
   TUI::Visuals::InputLine->unimport::out_of( $caller );
+  TUI::Visuals::ListBox->unimport::out_of( $caller );
+  TUI::Visuals::ScrollList->unimport::out_of( $caller );
 }
 
 1;

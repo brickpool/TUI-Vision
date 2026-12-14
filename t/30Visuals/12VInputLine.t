@@ -16,6 +16,16 @@ use TUI::Visuals::InputLine;
 my $bounds = new_TRect( 3, 5, 23, 7 );
 my $view = new_VInputLine( $bounds, 10, '~N~ame' );
 
+is( $view->inputLine->maxLen, 10, 'factory passes the input length' );
+is( $view->label->text, '~N~ame', 'factory passes the label text' );
+my $named = VInputLine->new(
+  bounds => $bounds,
+  maxLen => 7,
+  label  => '~T~own',
+);
+is( $named->inputLine->maxLen, 7, 'named constructor passes input length' );
+is( $named->label->text, '~T~own', 'named constructor passes label text' );
+
 ok( $view->options & ofFirstClick, 'group accepts the first click' );
 is_deeply( $view->inputLine->getBounds(), new_TRect( 0, 1, 20, 2 ),
   'input occupies the second row' );

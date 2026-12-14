@@ -64,6 +64,7 @@ sub BUILD {    # void (\%args)
   my ( $self, $args ) = @_;
   assert ( @_ == 2 );
   assert ( is_Object $self );
+  assert ( is_HashRef $args );
 
   $self->{options} |= ofFirstClick | ofPreProcess;
 
@@ -71,13 +72,13 @@ sub BUILD {    # void (\%args)
   $r->{a}{y}++;
   $self->{inputLine} = TInputLine->new(
     bounds => $r,
-    maxLen => $self->{maxLen},
+    maxLen => $args->{maxLen},
   );
   $self->insert( $self->{inputLine} );
   $r->move( 0, -1 );
   $self->{label} = TLabel->new(
     bounds => $r,
-    text   => $self->{label},
+    text   => $args->{label},
     link   => $self->{inputLine},
   );
   $self->insert( $self->{label} );
