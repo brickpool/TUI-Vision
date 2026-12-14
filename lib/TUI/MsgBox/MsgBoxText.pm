@@ -339,7 +339,7 @@ Maximum length of the input string (I<Int>).
 
 =back
 
-Returns either C<cmOk> or C<cmCancel> depending on user selection.
+Returns either C<cmOK> or C<cmCancel> depending on user selection.
 
 =head2 inputBoxRect
 
@@ -372,7 +372,7 @@ Maximum length of the input string (I<Int>).
 
 =back
 
-Returns either C<cmOk> or C<cmCancel>.
+Returns either C<cmOK> or C<cmCancel>.
 
 =head2 messageBox
 
@@ -399,7 +399,7 @@ Optional parameters inserted into the message string.
 
 =back
 
-Returns one of C<cmOk>, C<cmCancel>, C<cmYes>, or C<cmNo>.
+Returns one of C<cmOK>, C<cmCancel>, C<cmYes>, or C<cmNo>.
 
 =head2 messageBoxRect
 
@@ -428,7 +428,7 @@ Optional parameters inserted into the message string.
 
 =back
 
-Returns one of C<cmOk>, C<cmCancel>, C<cmYes>, or C<cmNo>.
+Returns one of C<cmOK>, C<cmCancel>, C<cmYes>, or C<cmNo>.
 
 =head1 MESSAGE BOX OPTIONS
 

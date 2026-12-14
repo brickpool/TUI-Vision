@@ -52,7 +52,7 @@ throughout the framework:
   ------  ----------------------- --------------------------------------
   ap      Application palette     apColor
   bf      Button flag             bfDefault
-  cm      Command constant        cmOk
+  cm      Command constant        cmOK
   co      Collection codes        coOverflow
   cp      Color palettes          cpListViewer
   cs      Color Enumeration       csBackground
@@ -153,7 +153,7 @@ C<100..255>, and C<1000..65535>.
   cmPrev              8   Moves the focused window behind all the other
                           windows. Shift-F6 is often used as a short cut key
                           for this command.
-  cmOk                9   In a dialog, this value is returned if the Okay
+  cmOK                9   In a dialog, this value is returned if the Okay
                           button was pressed.
   cmCancel            10  In a dialog, this value is returned if the Cancel
                           button was pressed, or if the keyboard Escape key
