@@ -111,10 +111,9 @@ sub BUILDARGS {    # \%args (%args)
 }
 
 sub BUILD {    # void (\%args)
-  my ( $self, $args ) = @_;
+  my ( $self ) = @_;
   assert ( @_ == 2 );
   assert ( is_Object $self );
-  assert ( is_HashRef $args );
   $self->{options} |= ofCentered;
 
   $self->{dirInput} = TInputLine->new( 
@@ -130,7 +129,7 @@ sub BUILD {    # void (\%args)
   $self->insert( THistory->new(
     bounds    => TRect->new( ax => 30, ay => 3, bx => 33, by => 4 ),
     link      => $self->{dirInput},
-    historyId => $args->{histId},
+    historyId => $self->{histId},
   ));
 
   my $sb = TScrollBar->new( 
@@ -168,7 +167,7 @@ sub BUILD {    # void (\%args)
     command => cmRevert, 
     flags   => bfNormal,
   ));
-  if ( $args->{options} & cdHelpButton ) {
+  if ( $self->{options} & cdHelpButton ) {
     $self->insert( TButton->new(
       bounds  => TRect->new( ax => 35, ay => 15, bx => 45, by => 17 ),
       title   => $helpText,
@@ -177,7 +176,7 @@ sub BUILD {    # void (\%args)
     ));
   }
   $self->$setUpDialog()
-    unless $args->{options} & cdNoLoadDir;
+    unless $self->{options} & cdNoLoadDir;
   $self->selectNext( false );
 
   return;
