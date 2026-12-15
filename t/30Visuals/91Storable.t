@@ -13,6 +13,7 @@ BEGIN {
   use_ok 'TUI::Objects::StringCollection';
   use_ok 'TUI::Views::Const', qw( cmOK );
   use_ok 'TUI::Visuals::Button';
+  use_ok 'TUI::Visuals::Editor';
   use_ok 'TUI::Visuals::InputLine';
   use_ok 'TUI::Visuals::FileInputLine';
   use_ok 'TUI::Visuals::ListBox';
@@ -30,6 +31,19 @@ subtest 'VButton Storable roundtrip' => sub {
     is( $restored->{title}, 'Button', 'preserves button title' );
     is( $restored->backColor(), $color, 'preserves background color' );
   }
+};
+
+subtest 'VEditor Storable roundtrip' => sub {
+  my $dir = tempdir( CLEANUP => 1 );
+  my $file = File::Spec->catfile( $dir, 'example.txt' );
+  open my $fh, '>', $file or die "open $file: $!";
+  print {$fh} 'Example' or die "write $file: $!";
+  close $fh or die "close $file: $!";
+  my $editor = new_VEditor( TRect->new(), undef, undef, undef, $file );
+  my $restored = thaw( freeze( $editor ) );
+  isa_ok( $restored, VEditor );
+  is( $restored->fileName, $file, 'preserves the file name' );
+  is( $restored->buffer, 'Example', 'restored editor loads the file' );
 };
 
 subtest 'VInputLine Storable roundtrip' => sub {
