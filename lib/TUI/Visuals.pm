@@ -13,6 +13,7 @@ use Import::Into;
 
 use TUI::Visuals::Button;
 use TUI::Visuals::Const;
+use TUI::Visuals::Editor;
 use TUI::Visuals::FileInput;
 use TUI::Visuals::FileInputLine;
 use TUI::Visuals::FileSelect;
@@ -24,6 +25,7 @@ sub import {
   my $target = caller;
   TUI::Visuals::Const->import::into( $target, qw( :all ) );
   TUI::Visuals::Button->import::into( $target );
+  TUI::Visuals::Editor->import::into( $target );
   TUI::Visuals::FileInput->import::into( $target );
   TUI::Visuals::FileInputLine->import::into( $target );
   TUI::Visuals::FileSelect->import::into( $target );
@@ -36,6 +38,7 @@ sub unimport {
   my $caller = caller;
   TUI::Visuals::Const->unimport::out_of( $caller );
   TUI::Visuals::Button->unimport::out_of( $caller );
+  TUI::Visuals::Editor->unimport::out_of( $caller );
   TUI::Visuals::FileInput->unimport::out_of( $caller );
   TUI::Visuals::FileInputLine->unimport::out_of( $caller );
   TUI::Visuals::FileSelect->unimport::out_of( $caller );

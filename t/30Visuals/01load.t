@@ -10,6 +10,7 @@ BEGIN {
   use_ok 'TUI::Objects::Rect';
   use_ok 'TUI::Visuals::Button';
   use_ok 'TUI::Visuals::Const';
+  use_ok 'TUI::Visuals::Editor';
   use_ok 'TUI::Visuals::InputLine';
   use_ok 'TUI::Visuals::FileInputLine';
   use_ok 'TUI::Visuals::ListBox';
@@ -28,6 +29,13 @@ isa_ok(
   VButton
 );
 isa_ok( new_VButton( TRect->new(), 'Button', 300, 0 ), VButton );
+isa_ok(
+  VEditor->new(
+    bounds => TRect->new(), hScrollBar => undef, vScrollBar => undef,
+    indicator => undef, fileName => undef,
+  ),
+  VEditor
+);
 isa_ok(
   VInputLine->new( bounds => TRect->new(), maxLen => 20, label => 'Name' ),
   VInputLine
