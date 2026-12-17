@@ -13,38 +13,44 @@ use Import::Into;
 
 use TUI::Visuals::Button;
 use TUI::Visuals::Const;
-use TUI::Visuals::Editor;
-use TUI::Visuals::FileInput;
+use TUI::Visuals::TextBox;
+use TUI::Visuals::FileDialog;
 use TUI::Visuals::FileInputLine;
 use TUI::Visuals::FileSelect;
 use TUI::Visuals::InputLine;
 use TUI::Visuals::ListBox;
 use TUI::Visuals::ScrollList;
+use TUI::Visuals::InfoDialog;
+use TUI::Visuals::Utils;
 
 sub import {
   my $target = caller;
   TUI::Visuals::Const->import::into( $target, qw( :all ) );
   TUI::Visuals::Button->import::into( $target );
-  TUI::Visuals::Editor->import::into( $target );
-  TUI::Visuals::FileInput->import::into( $target );
+  TUI::Visuals::TextBox->import::into( $target );
+  TUI::Visuals::FileDialog->import::into( $target );
   TUI::Visuals::FileInputLine->import::into( $target );
   TUI::Visuals::FileSelect->import::into( $target );
   TUI::Visuals::InputLine->import::into( $target );
   TUI::Visuals::ListBox->import::into( $target );
   TUI::Visuals::ScrollList->import::into( $target );
+  TUI::Visuals::InfoDialog->import::into( $target );
+  TUI::Visuals::Utils->import::into( $target, qw( :all ) );
 }
 
 sub unimport {
   my $caller = caller;
   TUI::Visuals::Const->unimport::out_of( $caller );
   TUI::Visuals::Button->unimport::out_of( $caller );
-  TUI::Visuals::Editor->unimport::out_of( $caller );
-  TUI::Visuals::FileInput->unimport::out_of( $caller );
+  TUI::Visuals::TextBox->unimport::out_of( $caller );
+  TUI::Visuals::FileDialog->unimport::out_of( $caller );
   TUI::Visuals::FileInputLine->unimport::out_of( $caller );
   TUI::Visuals::FileSelect->unimport::out_of( $caller );
   TUI::Visuals::InputLine->unimport::out_of( $caller );
   TUI::Visuals::ListBox->unimport::out_of( $caller );
   TUI::Visuals::ScrollList->unimport::out_of( $caller );
+  TUI::Visuals::InfoDialog->unimport::out_of( $caller );
+  TUI::Visuals::Utils->unimport::out_of( $caller );
 }
 
 1;
