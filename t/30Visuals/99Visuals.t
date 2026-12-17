@@ -14,15 +14,25 @@ BEGIN {
 
 is( cmFileFocused, 102, 'Visuals does not replace the StdDlg constant' );
 isa_ok( new_VButton( TRect->new(), 'Button', 300, 0 ), VButton );
+isa_ok( new_VInfoDialog( TRect->new(), 'Status' ), VInfoDialog );
 isa_ok( new_VEditor( TRect->new(), undef, undef, undef, undef ), VEditor );
 my $dir = tempdir( CLEANUP => 1 );
 isa_ok( new_VInputLine( TRect->new(), 20, 'Name' ), VInputLine );
 isa_ok( new_VFileInputLine( TRect->new(), 20, 'Name' ), VFileInputLine );
 isa_ok( new_VListBox( TRect->new(), 1, undef ), VListBox );
 isa_ok( new_VScrollList( TRect->new(), '', undef, 0, 0, 0 ), VScrollList );
-isa_ok( new_VFileInput( File::Spec->catfile( $dir, '*' ), 'Files' ),
-  VFileInput );
+isa_ok( new_VFileDialog( File::Spec->catfile( $dir, '*' ), 'Files' ),
+  VFileDialog );
 isa_ok( new_VFileSelect( File::Spec->catfile( $dir, '*' ), 'Files' ),
   VFileSelect );
+
+ok( defined &MsgBox, 'MsgBox() imported' );
+ok( defined &InputBox, 'InputBox() imported' );
+ok( defined &editFile, 'editFile() imported' );
+ok( defined &FileOpen, 'FileOpen() imported' );
+ok( defined &selectItem, 'selectItem() imported' );
+ok( defined &setPalette, 'setPalette() imported' );
+ok( defined &InfoBox, 'InfoBox() imported' );
+ok( defined &CloseInfoBox, 'CloseInfoBox() imported' );
 
 done_testing();
