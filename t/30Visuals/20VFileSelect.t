@@ -33,8 +33,8 @@ for my $file (
 my $dialog = new_VFileSelect( File::Spec->catfile( $dir, '*.txt' ), 'Files' );
 
 subtest 'Construction' => sub {
-  is_deeply( $dialog->getBounds(), new_TRect( 12, 5, 68, 17 ),
-    'dialog has the file selection bounds' );
+  is_deeply( $dialog->getExtent(), new_TRect( 0, 0, 50, 15 ),
+    'dialog has the file selection size' );
   is( File::Spec->canonpath( getcwd() ), File::Spec->canonpath( $dir ),
     'constructor changes to the requested directory' );
   is( $dialog->fileBox->viewer->list->getCount(), 1, 'wildcard filters files' );

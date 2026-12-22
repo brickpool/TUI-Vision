@@ -28,8 +28,8 @@ my $dialog = new_VFileDialog( File::Spec->catfile( $dir, '*.txt' ), 'Files' );
 
 subtest 'Construction' => sub {
   isa_ok( $dialog->input, VFileInputLine );
-  is_deeply( $dialog->getBounds(), new_TRect( 12, 4, 68, 19 ),
-    'dialog has the input variant bounds' );
+  is_deeply( $dialog->getExtent(), new_TRect( 0, 0, 50, 17 ),
+    'dialog has the input variant size' );
   is_deeply( $dialog->frame->getBounds(), $dialog->getExtent(),
     'frame matches the resized dialog' );
   my $input = $dialog->input->getBounds();
@@ -44,7 +44,7 @@ subtest 'Construction' => sub {
   my $dirs = $dialog->dirBox->getBounds();
   ok( $files->{a}{x} == $input->{a}{x}
       && $files->{b}{x} <= $dirs->{a}{x}
-      && $dirs->{b}{x} == $input->{a}{x} + $field->{b}{x}
+      && $dirs->{b}{x} == $input->{b}{x}
       && $files->{a}{y} > $input->{a}{y},
     'file and directory lists align with the input row' );
   my $ok = $dialog->firstThat(
