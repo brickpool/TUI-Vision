@@ -18,6 +18,7 @@ isa_ok( new_VInfoDialog( TRect->new(), 'Status' ), VInfoDialog );
 isa_ok( new_VTextBox( TRect->new(), undef, undef, undef, undef ), VTextBox );
 my $dir = tempdir( CLEANUP => 1 );
 isa_ok( new_VInputLine( TRect->new(), 20, 'Name' ), VInputLine );
+isa_ok( new_VComboBox( new_TRect( 0, 0, 12, 1 ), 0 ), VComboBox );
 isa_ok( new_VFileInputLine( TRect->new(), 20, 'Name' ), VFileInputLine );
 isa_ok( new_VListBox( TRect->new(), 1, undef ), VListBox );
 isa_ok( new_VScrollList( TRect->new(), '', undef, 0, 0, 0 ), VScrollList );

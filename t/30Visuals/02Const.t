@@ -4,7 +4,9 @@ use warnings;
 use Test::More;
 
 BEGIN {
-  use_ok 'TUI::Visuals::Const', qw( :cmXXXX );
+  use_ok 'TUI::Visuals::Const', qw(
+    :cmXXXX :COMBO_
+  );
 }
 
 is( cmFileFocused, TUI::StdDlg::Const::cmFileFocused(),

@@ -10,6 +10,12 @@ BEGIN {
   use_ok 'TUI::Objects::Rect';
   use_ok 'TUI::Visuals::Button';
   use_ok 'TUI::Visuals::Const';
+  use_ok 'TUI::Visuals::Combo::Viewer';
+  use_ok 'TUI::Visuals::Combo::ListDown::Window';
+  use_ok 'TUI::Visuals::Combo::DropDown::Window';
+  use_ok 'TUI::Visuals::Combo::Simple::Viewer';
+  use_ok 'TUI::Visuals::Combo::Simple::Window';
+  use_ok 'TUI::Visuals::ComboBox';
   use_ok 'TUI::Visuals::TextBox';
   use_ok 'TUI::Visuals::InputLine';
   use_ok 'TUI::Visuals::FileInputLine';
@@ -43,6 +49,37 @@ isa_ok(
 isa_ok(
   VInputLine->new( bounds => TRect->new(), maxLen => 20, label => 'Name' ),
   VInputLine
+);
+isa_ok(
+  VComboBox->new(
+    bounds => TRect->new( ax => 0, ay => 0, bx => 12, by => 1 ),
+    style => 0,
+  ),
+  VComboBox
+);
+isa_ok(
+  TUI::Visuals::Combo::Simple::Viewer->new(
+    bounds => TRect->new(), vScrollBar => undef, items => undef, focused => 0,
+  ),
+  'TUI::Visuals::Combo::Simple::Viewer'
+);
+isa_ok(
+  TUI::Visuals::Combo::DropDown::Window->new(
+    bounds => TRect->new(), items => undef, focused => 0,
+  ),
+  'TUI::Visuals::Combo::DropDown::Window'
+);
+isa_ok(
+  TUI::Visuals::Combo::ListDown::Window->new(
+    bounds => TRect->new(), items => undef, focused => 0,
+  ),
+  'TUI::Visuals::Combo::ListDown::Window'
+);
+isa_ok(
+  TUI::Visuals::Combo::Simple::Window->new(
+    bounds => TRect->new(), items => undef, focused => 0,
+  ),
+  'TUI::Visuals::Combo::Simple::Window'
 );
 isa_ok(
   VFileInputLine->new(

@@ -13,6 +13,7 @@ use Import::Into;
 
 use TUI::Visuals::Button;
 use TUI::Visuals::Const;
+use TUI::Visuals::ComboBox;
 use TUI::Visuals::TextBox;
 use TUI::Visuals::FileDialog;
 use TUI::Visuals::FileInputLine;
@@ -26,6 +27,7 @@ use TUI::Visuals::Utils;
 sub import {
   my $target = caller;
   TUI::Visuals::Const->import::into( $target, qw( :all ) );
+  TUI::Visuals::ComboBox->import::into( $target );
   TUI::Visuals::Button->import::into( $target );
   TUI::Visuals::TextBox->import::into( $target );
   TUI::Visuals::FileDialog->import::into( $target );
@@ -41,6 +43,7 @@ sub import {
 sub unimport {
   my $caller = caller;
   TUI::Visuals::Const->unimport::out_of( $caller );
+  TUI::Visuals::ComboBox->unimport::out_of( $caller );
   TUI::Visuals::Button->unimport::out_of( $caller );
   TUI::Visuals::TextBox->unimport::out_of( $caller );
   TUI::Visuals::FileDialog->unimport::out_of( $caller );

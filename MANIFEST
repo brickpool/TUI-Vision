@@ -221,6 +221,11 @@ lib/TUI/Views/WindowInit.pm
 lib/TUI/Vision.pm
 lib/TUI/Visuals.pm
 lib/TUI/Visuals/Button.pm
+lib/TUI/Visuals/Combo/Box.pm
+lib/TUI/Visuals/Combo/Item.pm
+lib/TUI/Visuals/Combo/Viewer.pm
+lib/TUI/Visuals/Combo/Window.pm
+lib/TUI/Visuals/ComboBox.pm
 lib/TUI/Visuals/Const.pm
 lib/TUI/Visuals/FileDialog.pm
 lib/TUI/Visuals/FileInputLine.pm
@@ -472,6 +477,11 @@ t/30Visuals/16VInfoDialog.t
 t/30Visuals/20VFileSelect.t
 t/30Visuals/21VFileDialog.t
 t/30Visuals/30VTextBox.t
+t/30Visuals/40TComboItem.t
+t/30Visuals/41TComboBox.t
+t/30Visuals/42TComboViewer.t
+t/30Visuals/43TComboWindow.t
+t/30Visuals/44VComboBox.t
 t/30Visuals/91Storable.t
 t/30Visuals/99Visuals.t
 t/99Vision.t
@@ -486,6 +496,7 @@ xt/03Dialogs/10Button.t
 xt/03Dialogs/20RadioButton.t
 xt/03Dialogs/35ExchangeValuesDialog.t
 xt/06ListsAndListBoxes/15ListBoxSorted.t
+xt/06ListsAndListBoxes/20ComboBox.t
 xt/11Window/00FirstWindow.t
 xt/11Window/05OpenNewAndCloseWindow.t
 xt/11Window/15EquipWindowsWithScrollBars.t
